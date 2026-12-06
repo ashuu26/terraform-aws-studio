@@ -3,6 +3,8 @@
    runs client-side static checks. It never runs Terraform itself.
    ========================================================================== */
 
+'use strict';
+
 const DEFAULT_GLOBAL = {
   tf: '1.11', provider: '~> 5.0', region: 'southeastasia', project: 'tfstudio', env: 'dev', layout: 'flat', subMode: 'single',
 };

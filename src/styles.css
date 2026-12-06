@@ -369,6 +369,39 @@ mark.cur { background: var(--warn); color: #000; }
   .form-grid { grid-template-columns: 1fr; }
   .layout { padding: 14px; }
 }
+/* Phones and small tablets: compact header, single-column content, full-width drawer. */
+@media (max-width: 600px) {
+  .top-inner { padding: 8px 12px 0; }
+  .brand-row { gap: 8px; }
+  .brand { gap: 10px; }
+  .logo { width: 32px; height: 32px; }
+  .brand h1 { font-size: 16px; }
+  .brand p { display: none; }
+  .controls { width: 100%; gap: 6px; }
+  .prov-switch, .ctl { flex: 1 1 calc(50% - 6px); min-width: 0; justify-content: space-between; font-size: 12px; }
+  .prov-switch select, .ctl select { flex: 1; min-width: 0; width: 100%; }
+  .controls > .btn { flex: 1 1 auto; justify-content: center; }
+  .controls > .btn.ghost { flex: 0 0 auto; }
+  .search kbd { display: none; }
+  .tab { padding: 8px 10px 10px; font-size: 13.5px; }
+  .layout { padding: 10px; gap: 12px; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .results-bar h2 { font-size: 14px; }
+  .drawer { width: 100vw; }
+  .drawer-head { padding: 14px; }
+  .drawer-body { padding: 14px 14px 20px; gap: 16px; }
+  .drawer-foot { padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .drawer-foot .btn { flex: 1 1 auto; justify-content: center; }
+  .concept, .lz-concepts .concept { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .ed { height: 58vh; }
+  .ed-toolbar .fname { width: 100%; }
+  .legend { font-size: 12px; gap: 8px; padding: 8px 12px; }
+  .flow { padding: 12px; }
+  .toasts { left: 12px; right: 12px; translate: none; }
+  .toast { width: 100%; }
+  /* 16px inputs stop iOS Safari from zooming the page on focus. */
+  input.inp, select.inp, .search input { font-size: 16px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }

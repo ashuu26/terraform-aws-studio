@@ -1,8 +1,8 @@
-/* Landing, login and Azure pages. Colour tokens match src/styles.css. */
+/* Landing and login pages. Colour tokens match src/styles.css. */
 :root {
   --bg: #EDF1F4; --panel: #FFFFFF; --panel-2: #F6F8FA; --ink: #16212B; --muted: #5A6875; --line: #D3DBE2; --line-2: #E4E9EE;
   --plan: #5B3FD1; --plan-ink: #FFFFFF; --plan-soft: #EEEAFD;
-  --aws: #B8790A; --aws-soft: #FBF1DE; --azure: #2F6FB0; --azure-soft: #E3EEF9;
+  --aws: #E07B00; --aws-soft: #FFF1DD; --azure: #0078D4; --azure-soft: #E1EFFB; --gcp: #1A73E8; --gcp-soft: #E8F0FE;
   --ok: #2F7D55; --warn: #B8790A; --err: #C0392B; --info: #2F6FB0;
   --grid: rgba(47, 111, 176, .08);
   --code-bg: #FBFCFD;
@@ -17,7 +17,7 @@
   :root:not([data-theme="light"]) {
     --bg: #0F161E; --panel: #16202A; --panel-2: #1B2733; --ink: #E4EAF0; --muted: #93A1AE; --line: #26333F; --line-2: #1F2B36;
     --plan: #9B85FF; --plan-ink: #0F161E; --plan-soft: #241F42;
-    --aws: #E0A93B; --aws-soft: #2E2614; --azure: #6FA8E0; --azure-soft: #172636;
+    --aws: #FF9900; --aws-soft: #33240F; --azure: #3A96DD; --azure-soft: #13263A; --gcp: #8AB4F8; --gcp-soft: #1B2740;
     --ok: #5FBF8A; --warn: #E0A93B; --err: #F07A6C; --info: #6FA8E0;
     --grid: rgba(111, 168, 224, .07); --code-bg: #121B24;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
@@ -27,7 +27,7 @@
 :root[data-theme="dark"] {
   --bg: #0F161E; --panel: #16202A; --panel-2: #1B2733; --ink: #E4EAF0; --muted: #93A1AE; --line: #26333F; --line-2: #1F2B36;
   --plan: #9B85FF; --plan-ink: #0F161E; --plan-soft: #241F42;
-  --aws: #E0A93B; --aws-soft: #2E2614; --azure: #6FA8E0; --azure-soft: #172636;
+  --aws: #FF9900; --aws-soft: #33240F; --azure: #3A96DD; --azure-soft: #13263A; --gcp: #8AB4F8; --gcp-soft: #1B2740;
   --ok: #5FBF8A; --warn: #E0A93B; --err: #F07A6C; --info: #6FA8E0;
   --grid: rgba(111, 168, 224, .07); --code-bg: #121B24;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);

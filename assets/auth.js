@@ -231,7 +231,8 @@ async function runLogin() {
   if (nextLabel) {
     const path = new URL(next).pathname.slice(ROOT.pathname.length);
     nextLabel.textContent = path.startsWith('aws') ? 'Terraform AWS Studio'
-      : path.startsWith('azure') ? 'Terraform Azure Studio' : 'Terraform Studio';
+      : path.startsWith('azure') ? 'Terraform Azure Studio'
+      : path.startsWith('gcp') ? 'Terraform GCP Studio' : 'Terraform Studio';
   }
 
   if (params.get('error')) show(ERRORS[params.get('error')] || 'Sign-in failed. Try again.');

@@ -4,6 +4,8 @@
    test.js.
    ========================================================================== */
 
+'use strict';
+
 const LZ_TEMPLATES = {
   Enterprise: {
     title: 'Enterprise landing zone',

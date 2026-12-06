@@ -8,7 +8,10 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var duel = document.querySelector('.duel');
   if (!duel) return;
-  var sides = { aws: duel.querySelector('.side.aws'), azure: duel.querySelector('.side.azure') };
+  var sides = { aws: duel.querySelector('.side.aws'), azure: duel.querySelector('.side.azure'), gcp: duel.querySelector('.side.gcp') };
+  var ORDER = ['aws', 'azure', 'gcp'];
+  var NAME = { aws: 'AWS', azure: 'Azure', gcp: 'Google Cloud' };
+  var step = function (d) { return ORDER[(ORDER.indexOf(active) + d + ORDER.length) % ORDER.length]; };
   var active = null;
 
   /* ---------- typed terminal ---------- */
@@ -37,6 +40,19 @@
       ['add', '  + azurerm_linux_virtual_machine.web[0]'],
       ['add', '  + azurerm_linux_virtual_machine.web[1]'],
       ['add', '  + azurerm_mssql_server.db'],
+      ['hi', 'Plan: 6 to add, 0 to change, 0 to destroy.']
+    ],
+    gcp: [
+      ['cmd', 'terraform init'],
+      ['dim', 'Initializing provider plugins...'],
+      ['dim', '- Installing hashicorp/google ~> 8.0'],
+      ['cmd', 'terraform plan'],
+      ['add', '  + google_compute_network.main'],
+      ['add', '  + google_compute_subnetwork.this["app"]'],
+      ['add', '  + google_compute_router_nat.main'],
+      ['add', '  + google_compute_instance_template.app'],
+      ['add', '  + google_sql_database_instance.pg'],
+      ['add', '  + google_storage_bucket.data'],
       ['hi', 'Plan: 6 to add, 0 to change, 0 to destroy.']
     ]
   };
@@ -85,8 +101,6 @@
       if (svg && svg.pauseAnimations) { if (on && !reduce) svg.unpauseAnimations(); else svg.pauseAnimations(); }
       if (on) type(k); else stopTyping(k);
     });
-    var sw = document.getElementById('provSwitch');
-    if (sw) sw.setAttribute('aria-label', 'Switch to ' + (id === 'aws' ? 'Azure' : 'AWS'));
     if (opts && opts.focus) sides[id].focus({ preventScroll: true });
     showStats(id, statsSeen);
   }
@@ -106,21 +120,19 @@
     renderFull(id);
   });
 
-  var sw = document.getElementById('provSwitch');
-  if (sw) sw.addEventListener('click', function () { setActive(active === 'aws' ? 'azure' : 'aws', { focus: true }); });
 
   document.addEventListener('keydown', function (e) {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     var k = e.key.toLowerCase();
-    if (k === 'arrowleft' || k === 'a') { e.preventDefault(); setActive('aws', { focus: true }); }
-    else if (k === 'arrowright' || k === 'z') { e.preventDefault(); setActive('azure', { focus: true }); }
-    else if (k === 'enter' && active && !(t && t.closest && t.closest('a, button'))) { e.preventDefault(); sides[active].click(); }
+    var to = k === 'a' ? 'aws' : k === 'z' ? 'azure' : k === 'g' ? 'gcp' : k === 'arrowleft' ? step(-1) : k === 'arrowright' ? step(1) : null;
+    if (to) { e.preventDefault(); setActive(to, { focus: true }); }
+    else if (k === 'enter' && active && !(t && t.closest && t.closest('a, button, summary, details'))) { e.preventDefault(); sides[active].click(); }
   });
 
   /* ---------- per-provider stats ---------- */
-  // Each number and label carries data-aws / data-azure. The active provider decides which is shown;
+  // Each number and label carries data-aws / data-azure / data-gcp. The active provider decides which is shown;
   // numbers count from their current value to the new one. Counting starts once the row is visible.
   var statsWrap = document.querySelector('.stats-wrap');
   var statNums = statsWrap ? statsWrap.querySelectorAll('.stat b[data-aws]') : [];

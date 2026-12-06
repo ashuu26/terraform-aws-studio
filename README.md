@@ -1,33 +1,55 @@
-# Terraform Studio (AWS and Azure)
+# Terraform Studio (AWS, Azure and Google Cloud)
 
-An interactive studio for learning the `hashicorp/aws` and `hashicorp/azurerm` providers. You pick AWS services, configure them, and get a Terraform project where the resources reference each other. You can then review the code, learn what each block does, and download the project as a ZIP.
+An interactive studio for learning the `hashicorp/aws`, `hashicorp/azurerm` and `hashicorp/google` providers. You pick cloud services, configure them, and get a Terraform project where the resources reference each other. You can then review the code, learn what each block does, and download the project as a ZIP.
 
 ## What's in this folder
 
 | Path | Purpose |
 | --- | --- |
-| `index.html`, `assets/landing.css`, `assets/landing.js` | Landing page: interactive AWS / Azure chooser (live topology, typed `terraform plan`, keyboard shortcuts, last-used provider). Public. |
+| `index.html`, `assets/landing.css`, `assets/landing.js` | Landing page: interactive AWS / Azure / Google Cloud chooser (live topology, typed `terraform plan`, keyboard shortcuts, last-used provider). Public. |
 | `login.html` | Sign-in page (Google and GitHub through Firebase Authentication). |
-| `aws/index.html` | The AWS studio in one self-contained file (built output). Requires sign-in. |
-| `azure/index.html` | The Azure studio in one self-contained file (built output). Requires sign-in. See [Terraform Azure Studio](#terraform-azure-studio). |
+| `guide/index.html` | Terraform guide: workflow, HCL, providers, resources, variables, state, modules, safe changes and authentication, with AWS / Azure / Google Cloud code tabs. Public. |
+| `tutorials/index.html` | Step-by-step tutorials built on the studios' example architectures, filterable by cloud and level. Public. |
+| `reference/index.html`, `assets/reference.js` | Resource reference. It loads one studio's generator sources and lists every resource type with its summary, arguments, attributes and generating service, from that studio's `RES_INFO`, `RES_GUIDE` and `SERVICES`. Public. |
+| `assets/pages.css`, `assets/pages.js` | Shared styles and behaviour for the content pages: responsive header with a mobile menu, cloud code tabs, table of contents, tutorial filters. |
+| `aws/index.html` | The AWS studio page: a short HTML shell that loads `src/styles.css` and the `src/aws/` scripts. Requires sign-in. |
+| `azure/index.html` | The Azure studio page, loading `src/styles.css`, `src/azure/azure.css` and the `src/azure/` scripts. Requires sign-in. See [Terraform Azure Studio](#terraform-azure-studio). |
+| `gcp/index.html` | The Google Cloud studio page, loading `src/styles.css`, `src/gcp/gcp.css` and the `src/gcp/` scripts. Requires sign-in. See [Terraform GCP Studio](#terraform-gcp-studio). |
 | `assets/auth-config.js` | Firebase web app settings, enabled providers and optional email allow-lists. |
 | `assets/auth.js`, `assets/theme.js`, `assets/site.css` | Sign-in logic and page gate, shared light/dark theme, styles for the landing and login pages. |
-| `src/azure/` | Azure studio sources: metadata, generators, engine, learning content, UI, build script and tests. |
+| `assets/aws-icon.png`, `assets/favicon.svg` | AWS studio icon; site, Azure and GCP studio icon. |
+| `src/styles.css` | Studio styles shared by all three studios. |
+| `src/aws/`, `src/azure/`, `src/gcp/` | Studio sources, one file per service (see [Source layout](#source-layout)). |
+| `src/build.py` | Keeps the `<script>` and `<link>` lists in each studio page in step with its `manifest.json`. It can also write single-file bundles. |
+| `sample-project-aws/` | Output of the AWS "Guided example: web server in a VPC" preset, exactly as the studio produces it. |
 | `sample-project-azure/` | Output of the Azure "Spec journey" preset, exactly as the studio produces it. |
-| `src/catalog.js` | Service catalog: metadata, config fields and one Terraform generator per service. |
-| `src/landingzone.js` | AWS Landing Zone model, starter templates, SCP templates, Control Tower control catalog, model checks and the `landing_zone` generator. |
-| `src/engine.js` | Project assembly, `fmt`-style alignment, static validation and HCL syntax highlighting. |
-| `src/learn.js` | Learning content: resource summaries, concept topics, CLI and auth notes, Registry module map. |
-| `src/ui.js`, `src/views.js`, `src/landing.js` | UI state, header, summary panel, service cards, drawers, the seven views, and the Landing Zone dashboard and wizard. |
-| `src/styles.css`, `src/template.html` | Styles and the HTML shell. |
-| `src/build.py` | Inlines CSS and JS into the AWS studio page. |
-| `src/test.js` | Generates every service alone, all services together and every preset, then runs the static checks and the AWS Backup, CloudWatch and Landing Zone assertions. Exits non-zero on a failure. |
-| `sample-project/` | Output of the "Guided example: web server in a VPC" preset, exactly as the dashboard produces it. |
+| `sample-project-gcp/` | Output of the Google Cloud "Spec journey" preset (single project), exactly as the studio produces it. `node src/gcp/test.js` fails if it drifts from the generator. |
+
+### Source layout
+
+All three studios use the same layout, with one file per service:
+
+```
+src/<aws|azure|gcp>/
+  manifest.json            load order: css, generator (also used by test.js), ui
+  core.js                  registry links, HCL builders, categories, S() service registry, depsOf()
+  services/
+    <category>/
+      _category.js         helpers shared by the services of this category (loaded first)
+      <service id>.js      one S({...}) per file: metadata, fields and the gen() function
+  presets.js               "Start from an example" architectures
+  engine.js                generation context, project assembly, fmt-style alignment, static checks, highlighting
+  learn.js                 resource summaries, guides, topics, CLI, auth and module map
+  ui/                      browser-only UI: state, header, drawers, views, Landing Zone designer
+  test.js                  generator tests (Node.js)
+```
+
+The categories are `landingzone`, `networking`, `compute`, `database`, `storage`, `backup` and `monitoring`. The AWS landing zone is one service with a structured model, so all of it is in `src/aws/services/landingzone/landing_zone.js`: model, starter templates, SCP templates, Control Tower catalog, `lzCheck()` and the generator. Its wizard is `src/aws/ui/lz_wizard.js`.
 
 ## Prerequisites
 
 - Any modern browser to use the dashboard.
-- Python 3.8+ to rebuild `aws/index.html` from `src/`.
+- Python 3.8+ to run `src/build.py` after adding, removing or reordering a source file.
 - A Firebase project for Google and GitHub sign-in (free Spark plan is enough).
 - Node.js 18+ to run the generator tests.
 - For deploying generated code:
@@ -40,7 +62,7 @@ An interactive studio for learning the `hashicorp/aws` and `hashicorp/azurerm` p
 No install step is needed. Serve the folder and open the landing page:
 
 ```bash
-cd terraform-aws-dashboard
+cd terraform-aws-studio
 python3 -m http.server 8080
 # open http://localhost:8080
 ```
@@ -51,7 +73,7 @@ Until `assets/auth-config.js` is filled in, the login page shows **Continue in l
 
 ## Sign-in (Google and GitHub)
 
-Visitors land on `index.html` and choose AWS or Azure. Opening a studio needs a Google or GitHub sign-in, handled by Firebase Authentication from the browser, so no server is needed.
+Visitors land on `index.html` and choose AWS, Azure or Google Cloud. Opening a studio needs a Google or GitHub sign-in, handled by Firebase Authentication from the browser, so no server is needed.
 
 1. **Create a Firebase project** at <https://console.firebase.google.com>, then go to *Project settings > General > Your apps* and add a **Web app**. Copy `apiKey`, `authDomain`, `projectId` and `appId` into `assets/auth-config.js`. These values identify the project; they are not secrets.
 2. **Google**: in *Authentication > Sign-in method*, enable **Google** and pick a support email.
@@ -66,19 +88,25 @@ If someone signs in with GitHub and Google using the same email, Firebase reject
 
 **What the gate protects.** This is a static site, so the check runs in the browser. It decides who gets the studio experience, but the HTML and JavaScript files are still public to anyone who requests them directly. Don't put secrets or private data in the studio files. For real access control, host the site behind a server-side check such as Firebase Hosting with a function, Cloudflare Access or Azure Static Web Apps authentication.
 
-## Build
+## Build and test
+
+There is no build step to run the site. Edit a file under `src/` and reload the page. The studio pages load the sources as plain `<script>` tags, in the order given by `src/<studio>/manifest.json`. The scripts share one global scope, so a name declared in one file is visible in the files loaded after it.
 
 ```bash
-cd src
-python3 build.py          # writes dist/index.html
-node test.js              # generator and validation tests (add --print to dump sample files)
+python3 src/build.py           # after adding, removing or reordering a source file: rewrites the <script> lists
+python3 src/build.py --check   # fails if a page does not match its manifest (for CI)
+node src/aws/test.js           # AWS generator and validation tests (add --print to dump sample files)
+node src/azure/test.js         # Azure generator and static-check tests
+node src/gcp/test.js           # Google Cloud generator and static-check tests
 ```
 
-`build.py` writes `src/dist/index.html`; copy it over `aws/index.html` (not the root `index.html`, which is now the landing page). Run it with Python in UTF-8 mode (`python3 -X utf8 build.py`) on Windows, because the sources contain non-ASCII characters.
+`build.py` only rewrites the parts of `aws/index.html`, `azure/index.html` and `gcp/index.html` between `<!-- build:css -->` / `<!-- build:js -->` and their closing markers. Edit the rest of each page by hand.
+
+For a host that needs a single file, such as a claude.ai artifact, or for offline use, `python3 src/build.py --bundle dist` writes `dist/aws.html`, `dist/azure.html` and `dist/gcp.html`. Each has the CSS and JS inlined into one strict-mode IIFE. The bundles still link `../assets/`, so keep `dist/` next to `assets/`. On Windows, run Python in UTF-8 mode (`python3 -X utf8 src/build.py`), because the sources contain non-ASCII characters.
 
 ## Adding a new service
 
-1. Add an `S({...})` entry in `catalog.js`, in the section for its category. A new category also needs a `CATS` entry, a colour token in `styles.css` (light and both dark blocks) and a `CAT_VAR` entry in `ui.js`. The fields are:
+1. Create `src/aws/services/<category>/<id>.js` with one `S({...})` call. Add the file to `generator` in `src/aws/manifest.json` where it should appear, because services are generated and listed in manifest order. Then run `python3 src/build.py`. Helpers shared by several services of a category go in that category's `_category.js`. A new category also needs a `CATS` entry, a colour token in `styles.css` (light and both dark blocks) and a `CAT_VAR` entry in `src/aws/ui/ui.js`. The fields are:
    - `id`, `name`, `cat`, `diff` (`Beginner`, `Intermediate` or `Advanced`) and `file` (the output file name).
    - `res`: every provider resource type the service generates. Registry links are derived from this list.
    - `deps`: IDs of other services. These drive the dependency suggestions.
@@ -95,10 +123,10 @@ node test.js              # generator and validation tests (add --print to dump 
      - `x.has(id)` checks whether a service is selected, and `x.cfgOf(id)` reads another service's settings.
      - `x.note()` adds a generator note, shown with the file and in the ZIP README.
      - `x.vpcId()`, `x.privateIds()` and `x.publicIds()` return a direct reference, or an input variable when the dependency isn't selected.
-2. Add each new resource type to `RES_INFO` in `learn.js`. Each entry is a plain-language summary, the key arguments and the key attributes. Optionally add a `RES_GUIDE` entry (why, dependencies, architecture, common mistakes, example) and a `SERVICE_GUIDES` entry.
+2. Add each new resource type to `RES_INFO` in `src/aws/learn.js`. Each entry is a plain-language summary, the key arguments and the key attributes. Optionally add a `RES_GUIDE` entry (why, dependencies, architecture, common mistakes, example) and a `SERVICE_GUIDES` entry.
 3. If a terraform-aws-modules module covers the service, add its ID to that module's `covers` list in `MODULES`.
-4. Give the service an abbreviation in `ABBR` (`ui.js`), and put it in an architecture row in `ARCH_ROWS` (`views.js`). Services built from optional parts can list them in `COMPONENTS` (`ui.js`) for the summary panel.
-5. Run `node test.js`. Every service is generated alone and combined with the others, and the static checks must report no errors. Then run `terraform init` and `terraform validate` on a generated project.
+4. Give the service an abbreviation in `ABBR` (`src/aws/ui/ui.js`), and put it in an architecture row in `ARCH_ROWS` (`src/aws/ui/views.js`). Services built from optional parts can list them in `COMPONENTS` (`ui.js`) for the summary panel.
+5. Run `node src/aws/test.js`. Every service is generated alone and combined with the others, and the static checks must report no errors. Then run `terraform init` and `terraform validate` on a generated project.
 
 ## AWS Backup and Amazon CloudWatch
 
@@ -114,7 +142,7 @@ The **Landing Zone** tab builds a multi-account foundation. It is one catalog se
 
 - **Enterprise** uses AWS Organizations and AWS Control Tower. **Non-Enterprise** uses AWS Organizations only; the Control Tower step is disabled. Neither model is presented as better.
 - Both starter templates are listed under "Start from an example" too. Every OU, account and policy in them can be renamed, moved or removed.
-- Model, templates, checks and the generator live in `landingzone.js`. The UI is in `landing.js`. Because the model is not form fields, the service provides `defaults()` instead of `fields`, and `openConfig` sends it to the wizard.
+- Model, templates, checks and the generator live in `src/aws/services/landingzone/landing_zone.js`. The UI is in `src/aws/ui/lz_wizard.js`. Because the model is not form fields, the service provides `defaults()` instead of `fields`, and `openConfig` sends it to the wizard.
 
 Generated files (flat, like every other service):
 
@@ -144,10 +172,10 @@ Checked on 2026-10-01: the Enterprise and Non-Enterprise templates, plus importe
 
 ## Updating provider versions
 
-- In `engine.js`, `PROVIDER_SNAPSHOT` records the latest `hashicorp/aws` release seen and the date it was checked. It is currently **6.56.0, checked 2026-09-25**. Update it from https://registry.terraform.io/providers/hashicorp/aws/latest.
-- The constraint options offered in the header are in `PROVIDER_OPTIONS` (`ui.js`). The default `~> 6.0` accepts any 6.x release. `terraform init` resolves the newest matching release and records it in `.terraform.lock.hcl`.
+- In `src/aws/engine.js`, `PROVIDER_SNAPSHOT` records the latest `hashicorp/aws` release seen and the date it was checked. It is currently **6.56.0, checked 2026-09-25**. Update it from https://registry.terraform.io/providers/hashicorp/aws/latest.
+- The constraint options offered in the header are in `PROVIDER_OPTIONS` (`src/aws/ui/ui.js`). The default `~> 6.0` accepts any 6.x release. `terraform init` resolves the newest matching release and records it in `.terraform.lock.hcl`.
 - `TF_VERSIONS` controls the Terraform version selector, which sets `required_version`.
-- When a new major provider version ships, review its upgrade guide on the Registry. Then re-run `node test.js`, and run `terraform validate` against the new version for a sample of presets.
+- When a new major provider version ships, review its upgrade guide on the Registry. Then re-run `node src/aws/test.js`, and run `terraform validate` against the new version for a sample of presets.
 
 ## How generation works
 
@@ -167,7 +195,7 @@ Checked on 2026-10-01: the Enterprise and Non-Enterprise templates, plus importe
 
 ## How Registry documentation is referenced
 
-Every Registry URL is derived from a real resource type (see `docUrl` in `catalog.js`). Resources map to `https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/<name>` and data sources to `.../docs/data-sources/<name>`. Module links point to `https://registry.terraform.io/modules/terraform-aws-modules/<module>/aws/latest`. No URLs are invented, and each link opens the live `latest` page.
+Every Registry URL is derived from a real resource type (see `docUrl` in `src/aws/core.js`). Resources map to `https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/<name>` and data sources to `.../docs/data-sources/<name>`. Module links point to `https://registry.terraform.io/modules/terraform-aws-modules/<module>/aws/latest`. No URLs are invented, and each link opens the live `latest` page.
 
 The argument and attribute lists in `learn.js` are a hand-curated, commonly used subset. They are not a copy of the full schema.
 
@@ -184,7 +212,7 @@ The argument and attribute lists in `learn.js` are a hand-curated, commonly used
 
   They are not `terraform validate`, which needs the provider schema. Always run `terraform init` and `terraform validate` before trusting generated code.
 - **Provider versions are a snapshot.** The published page cannot fetch the Registry, because the host's content-security policy blocks it.
-- **The stack differs from the spec.** It uses vanilla JavaScript rather than React, TypeScript and Tailwind, and a lightweight custom editor rather than Monaco. Both choices keep the app to one file with no build dependencies.
+- **The stack differs from the spec.** It uses vanilla JavaScript rather than React, TypeScript and Tailwind, and a lightweight custom editor rather than Monaco. Both choices keep the app free of build dependencies.
 - **Category layout prefixes file names instead of using subfolders.** Terraform only loads `.tf` files from the working directory, so category subfolders would turn into modules that nothing calls. Module-based structure is explained in the Modules tab rather than generated.
 - **Single-file downloads come as ZIPs.** When the dashboard is published on claude.ai, `.tf` is not an allowed download type, so single files are wrapped in a `.zip`. When you run it locally, downloads use the browser directly.
 - **Generated code is for learning, not a production baseline.** It uses one shared security group, a single NAT gateway and simplified IAM. The assumptions for each service are listed in its configuration drawer.
@@ -195,33 +223,34 @@ The Azure studio follows the same workflow as the AWS studio: **select category 
 
 ### Source layout (`src/azure/`)
 
-| File | Purpose |
+The Azure studio uses the [shared source layout](#source-layout). Each folder under `src/azure/services/` holds one file per service, plus a `_category.js` with the category's description and shared helpers:
+
+| Folder | Services and shared helpers |
 | --- | --- |
-| `core.js` | Metadata model (`S({...})`), categories, HCL builders, Registry link derivation, regions and CIDR helpers. |
-| `gen_landingzone.js` | Landing Zone generator: resource groups, management groups (Enterprise CAF archetypes or Standard), Azure Policy definitions, initiatives and assignments, RBAC, locks, budgets. |
-| `gen_networking.js` | Networking generator: VNet, subnets (special and delegated subnets are added automatically), NSG, ASG, route table, NAT gateway, public IP, Load Balancer, Application Gateway and WAF, Front Door, VPN gateway, ExpressRoute, Virtual WAN, hub-and-spoke, private DNS, private endpoints, Azure Firewall, DDoS, Bastion. |
-| `gen_compute.js` | Compute generator: Linux/Windows VMs, managed disks, managed identity, scale sets with autoscale, AKS, ACR, Container Instances, Container Apps, App Service, Flex Consumption Functions. |
-| `gen_storage.js` | Storage generator: storage account with data protection, containers, file shares, queues, tables, lifecycle, network rules. |
-| `gen_database.js` | Database generator: Azure SQL (server, database, elastic pool), PostgreSQL and MySQL flexible servers, Cosmos DB (NoSQL or MongoDB), Azure Managed Redis. |
-| `gen_backup.js` | Backup generator: Recovery Services vault, VM and Azure Files backup, Backup vault for blobs, Azure Site Recovery. |
-| `gen_monitoring.js` | Monitoring generator: Log Analytics, Application Insights, diagnostic settings (resources and Activity Log), action groups, alerts, workbook, VM Insights data collection. |
-| `engine.js` | Generation context, project assembly, `fmt`-style alignment, client-side static validation, HCL highlighting. |
-| `learn.js` | Resource summaries (checked against the azurerm schema), guides, Terraform topics, landing zone governance topics, CLI, authentication and the Azure Verified Module map. |
-| `presets.js` | Example architectures and the Enterprise and Standard landing zone templates. |
-| `ui.js`, `views.js`, `lz.js` | UI state, header, summary, cards, drawers, the seven tabs and the Landing Zone designer. |
-| `template.html`, `azure.css` | HTML shell and the Azure accent layer on top of the shared `src/styles.css`. |
-| `build.py`, `test.js` | Build into one page, and generator tests. |
+| `landingzone/` | Resource groups, management groups (Enterprise CAF archetypes or Standard), Azure Policy definitions, initiatives and assignments, RBAC, locks, budgets. `_category.js` holds the built-in policy GUIDs and the management group models. |
+| `networking/` | VNet, subnets (special and delegated subnets are added automatically), NSG, ASG, route table, NAT gateway, public IP, Load Balancer, Application Gateway and WAF, Front Door, VPN gateway, ExpressRoute, Virtual WAN, hub-and-spoke, private DNS, private endpoints, Azure Firewall, DDoS, Bastion. `_category.js` holds `subnetPlan()`, `peTargets()` and `dnsZonesFor()`. |
+| `compute/` | Linux/Windows VMs, managed disks, managed identity, scale sets with autoscale, AKS, ACR, Container Instances, Container Apps, App Service, Flex Consumption Functions. |
+| `storage/` | Storage account with data protection, containers, file shares, queues, tables, lifecycle, network rules. |
+| `database/` | Azure SQL (server, database, elastic pool), PostgreSQL and MySQL flexible servers, Cosmos DB (NoSQL or MongoDB), Azure Managed Redis. |
+| `backup/` | Recovery Services vault, VM and Azure Files backup, Backup vault for blobs, Azure Site Recovery. |
+| `monitoring/` | Log Analytics, Application Insights, diagnostic settings (resources and Activity Log), action groups, alerts, workbook, VM Insights data collection. `_category.js` holds `diagTargets()` and `metricAlerts()`. |
+
+The other files:
+- `core.js`: metadata model, HCL builders, Registry links, regions and CIDR helpers.
+- `engine.js`: generation context, project assembly, `fmt`-style alignment, static checks and highlighting.
+- `learn.js`: resource summaries checked against the azurerm schema, guides, topics, CLI, authentication and the Azure Verified Module map.
+- `presets.js`: example architectures and the Enterprise and Standard landing zone templates.
+- `ui/`: UI state, the seven tabs and the Landing Zone designer.
+- `azure.css`: the Azure accent layer on top of `src/styles.css`.
 
 ### Build and test
 
 ```bash
-cd src/azure
-python3 build.py                              # writes src/dist-azure/index.html
-cp ../dist-azure/index.html ../../azure/index.html
-node test.js                                  # 115 generator and static-check tests; non-zero exit on failure
+node src/azure/test.js     # 115 generator and static-check tests; non-zero exit on failure
+python3 src/build.py       # only after adding, removing or reordering a source file
 ```
 
-Run it locally the same way as the AWS studio (`python3 -m http.server 8080` at the repo root, then open `/azure/`). With Firebase configured, sign-in is required; local preview mode only appears while `assets/auth-config.js` is empty.
+Run it locally the same way as the AWS studio (`python3 -m http.server 8080` at the repo root, then open `/azure/`). With Firebase configured, sign-in is required. Local preview mode only appears while `assets/auth-config.js` is empty.
 
 ### How Terraform generation works
 
@@ -245,17 +274,17 @@ Management group and subscription operations need tenant-level permissions. Crea
 
 ### Updating the AzureRM provider version
 
-- `PROVIDER_SNAPSHOT` in `engine.js` records the latest `hashicorp/azurerm` seen: **5.8.0, checked 2026-10-06** (from `https://registry.terraform.io/v1/providers/hashicorp/azurerm`). The header offers `~> 5.0`, `~> 5.8` and `>= 5.0, < 6.0`.
-- On a new release, run `node test.js`, then generate the all-services project and every preset and run `terraform init` and `terraform validate` against it. Read the provider upgrade guide on the Registry before a major version.
+- `PROVIDER_SNAPSHOT` in `src/azure/engine.js` records the latest `hashicorp/azurerm` seen: **5.8.0, checked 2026-10-06** (from `https://registry.terraform.io/v1/providers/hashicorp/azurerm`). The header offers `~> 5.0`, `~> 5.8` and `>= 5.0, < 6.0`.
+- On a new release, run `node src/azure/test.js`, then generate the all-services project and every preset and run `terraform init` and `terraform validate` against it. Read the provider upgrade guide on the Registry before a major version.
 
 ### Adding a service
 
-1. Add an `S({...})` entry in the `gen_<category>.js` file: `id`, `name`, `cat`, `diff`, `file`, `res` (main type first), `azdoc`, `deps`, optional `suggest()`, `kw`, `desc`, `use`, `assume`, `guide`, `fields` and `gen(c, x)`. Use the context helpers: `x.rgArgs(cat)`, `x.subnetId(key)`, `x.specialSubnetId(key)`, `x.dnsZoneId(key)`, `x.law()`, `x.uai()`, `x.vm()`, `x.scope()`, `x.n(abbr)` and `x.uname(abbr, max)`.
+1. Create `src/azure/services/<category>/<id>.js` with one `S({...})` call, add it to `generator` in `src/azure/manifest.json` in catalog order, and run `python3 src/build.py`. The entry has `id`, `name`, `cat`, `diff`, `file`, `res` (main type first), `azdoc`, `deps`, optional `suggest()`, `kw`, `desc`, `use`, `assume`, `guide`, `fields` and `gen(c, x)`. Use the context helpers: `x.rgArgs(cat)`, `x.subnetId(key)`, `x.specialSubnetId(key)`, `x.dnsZoneId(key)`, `x.law()`, `x.uai()`, `x.vm()`, `x.scope()`, `x.n(abbr)` and `x.uname(abbr, max)`.
 2. Add every new type to `RES_INFO` in `learn.js` (summary, key arguments, key attributes). `test.js` fails if a generated type has no entry.
-3. Give it an abbreviation in `ABBR` (`ui.js`) and a row in `ARCH_ROWS` (`views.js`). If an Azure Verified Module covers it, add it to `MODULES`.
-4. A service that needs its own subnet adds it in `subnetPlan()` (`gen_networking.js`); one with a private endpoint adds a row in `peTargets()`; one that emits diagnostics adds a row in `diagTargets()` (`gen_monitoring.js`).
-5. Landing zone templates are `LZ_TEMPLATES` in `presets.js`; backup and monitoring resources follow the same pattern in `gen_backup.js` and `gen_monitoring.js`.
-6. Run `node test.js`, then `terraform validate` on a generated project.
+3. Give it an abbreviation in `ABBR` (`src/azure/ui/ui.js`) and a row in `ARCH_ROWS` (`src/azure/ui/views.js`). If an Azure Verified Module covers it, add it to `MODULES`.
+4. A service that needs its own subnet adds it in `subnetPlan()` (`services/networking/_category.js`); one with a private endpoint adds a row in `peTargets()`; one that emits diagnostics adds a row in `diagTargets()` (`services/monitoring/_category.js`).
+5. Landing zone templates are `LZ_TEMPLATES` in `presets.js`; backup and monitoring resources follow the same pattern in `services/backup/` and `services/monitoring/`.
+6. Run `node src/azure/test.js`, then `terraform validate` on a generated project.
 
 ### Verification performed
 
@@ -263,8 +292,84 @@ Checked on 2026-10-06 with Terraform 1.14.8 and hashicorp/azurerm 5.8.0: every s
 
 ### Azure limitations
 
-- **The stack differs from the spec.** Vanilla JavaScript, a custom editor and an SVG diagram instead of React, TypeScript, Tailwind, Monaco and React Flow, to match the AWS studio and keep a single file with no build dependencies. The UI code in `src/azure/ui.js` and `views.js` was adapted from the AWS files rather than shared; extracting a common core is a sensible next step.
+- **The stack differs from the spec.** Vanilla JavaScript, a custom editor and an SVG diagram instead of React, TypeScript, Tailwind, Monaco and React Flow, to match the AWS studio and keep the app free of build dependencies. The UI code in `src/azure/ui/` was adapted from `src/aws/ui/` rather than shared; extracting a common core is a sensible next step.
 - **Validation in the page is static only** (labelled "Client-side static validation"). The page cannot run Terraform or fetch the Registry, so provider and module versions are snapshots.
 - **Category layout prefixes file names** instead of creating folders, because Terraform only loads `.tf` files from the working directory. Module-based layout is the Modules tab.
 - **Not generated:** Site Recovery replicated VMs (they need a DR network and per-disk mapping), ExpressRoute peerings and gateway connections (they follow provider provisioning), HTTPS listeners with certificates, customer-managed keys, and Key Vault.
 - **Generated code is a learning baseline,** not a production design: review sizes, SKUs, regions and costs (DDoS Network Protection, Azure Firewall, VPN gateways and ExpressRoute have significant fixed monthly costs).
+
+## Terraform GCP Studio
+
+The Google Cloud studio follows the same workflow as the AWS and Azure studios: **select category → select services → configure → generate → review → learn → validate → copy or download**. It targets `hashicorp/google` 8.x and ships 57 services in seven categories: Landing Zone, Compute, Storage, Networking, Database, Backup and Monitoring.
+
+### Source layout (`src/gcp/`)
+
+The GCP studio uses the [shared source layout](#source-layout):
+
+| Folder | Services and shared helpers |
+| --- | --- |
+| `landingzone/` | Project (and Shared VPC host project) with billing, Project APIs, folders, organization policies, IAM bindings, budget alerts, essential contacts, Resource Manager tags. `_category.js` holds `FOLDER_MODELS` (Enterprise foundations or Standard), `folderFor()` and `ORG_CONSTRAINTS`. |
+| `networking/` | Custom-mode VPC, subnets with GKE secondary ranges, firewall rules, Cloud NAT, static IPs, external HTTPS and internal load balancers, Cloud Armor, Cloud DNS, private services access, Private Service Connect for Google APIs, HA VPN, Partner Interconnect, hub-and-spoke peering, Shared VPC, Serverless VPC Access. `_category.js` holds `subnetPlan()` and the health-check and IAP ranges. |
+| `compute/` | Service account (optional GitHub Workload Identity Federation and GKE Workload Identity binding), Compute Engine VMs, persistent disks, managed instance groups with autoscaling, GKE (Autopilot or Standard), Artifact Registry, Cloud Run, Cloud Run functions. |
+| `storage/` | Cloud Storage bucket, Filestore, Pub/Sub, Cloud KMS (with grants to each service agent through `kmsAgents()`), Secret Manager. |
+| `database/` | Cloud SQL for PostgreSQL and MySQL (IAM database authentication; `sqlInstance()` and `sqlTier()` in `_category.js`), AlloyDB, Spanner, Firestore, Bigtable, Memorystore for Redis, BigQuery. |
+| `backup/` | Backup vault, VM backup plan (Backup and DR), snapshot schedule, Backup for GKE. |
+| `monitoring/` | Log bucket, log sink, log-based metric, notification channels, alert policies built from the selection, uptime check, dashboard, Data Access audit logs. |
+
+The other files match the Azure studio: `core.js`, `engine.js`, `learn.js` (resource summaries checked against the hashicorp/google docs, guides, topics, CLI, authentication and the Cloud Foundation Toolkit module map), `presets.js`, `ui/` and `gcp.css`.
+
+### Build and test
+
+```bash
+node src/gcp/test.js       # 186 generator and static-check tests; non-zero exit on failure
+python3 src/build.py       # only after adding, removing or reordering a source file
+```
+
+Open `/gcp/` from a local server at the repo root, as for the other studios.
+
+### How Terraform generation works
+
+1. Services reference each other when both are selected (`subnetwork = google_compute_subnetwork.this["app"].id`). A missing dependency becomes a variable (`var.network_id`), and recommended dependencies are only added after you confirm.
+2. `providers.tf` configures the region and `default_labels = local.common_labels`, and has no credentials. A `gcs` backend is included as a commented example. Every resource sets `project` explicitly, so nothing depends on the provider's default project.
+3. **Project architecture.** *Single project* puts everything in `local.project_id`. *Shared VPC* creates network resources (VPC, subnets, firewall, NAT, private access, VPN) in `local.host_project_id` and workloads in the service project. When Project APIs is selected, both IDs are read from the `google_project_service` resources, so every resource waits for its API.
+4. Names follow `<project>-<environment>-<suffix>`; globally unique names (buckets) add a stable 6-character hash. Labels are lowercase.
+5. Security defaults: no service account keys, passwords or tokens. Cloud SQL uses IAM database authentication; the HA VPN shared secret is a write-only sensitive variable; buckets enforce uniform access and public access prevention; GKE uses Workload Identity (built into Autopilot; set explicitly with Shielded nodes and the GKE metadata server on Standard). With Cloud KMS selected, buckets, disks, Pub/Sub, Artifact Registry, BigQuery and GKE secrets (application-layer encryption) use the key, and the service agents get `cryptoKeyEncrypterDecrypter`. Multi-region buckets and datasets fall back to Google-managed keys, with a note, because the key ring is regional. `deletion_protection` follows `var.deletion_protection`.
+
+### Landing Zone
+
+The Landing Zone tab offers **Enterprise**: enterprise foundations folders (Bootstrap, Common, Network, Production, Non-production, Development), a Shared VPC host project and a service project, organization policies at the organization, tags, IAM, budget, essential contacts, Cloud NAT, private services access, a central log sink and Data Access audit logs. It also offers **Standard**: one project in a Platform / Workloads / Sandbox layout, with policies on the project, a VPC and a central log bucket. The designer draws the organization → folders → projects tree and lists every service before anything is added. Organization-level resources need roles on the organization (`folderAdmin`, `orgpolicy.policyAdmin`, `compute.xpnAdmin`) and `billing.user` on the billing account.
+
+### How documentation is referenced
+
+- **Terraform Registry:** `docUrl()` in `core.js` derives every link from the resource type (`https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/<type without google_>`).
+- **Google Cloud docs:** each service has one `gcpdoc` link on cloud.google.com.
+- **Modules:** the Modules tab lists Cloud Foundation Toolkit modules (`terraform-google-modules/*/google`, with submodules where relevant). Their versions, required inputs and outputs were read from the Registry API on 2026-12-06.
+
+### Updating the Google provider version
+
+`PROVIDER_SNAPSHOT` in `src/gcp/engine.js` records **8.12.0, checked 2026-12-06**. The header offers `~> 8.0`, `~> 8.12` and `>= 8.0, < 9.0`. After a new release, run `node src/gcp/test.js`, then `terraform init` and `terraform validate` on the all-services project and every preset.
+
+### Adding a service
+
+1. Create `src/gcp/services/<category>/<id>.js` with one `S({...})` call (`id`, `name`, `cat`, `diff`, `file`, `res`, `apis`, `gcpdoc`, `deps`, optional `suggest()`, `kw`, `desc`, `use`, `assume`, `guide`, `fields`, `gen(c, x)`). Add it to `src/gcp/manifest.json` and run `python3 src/build.py`. Use `x.p` (the `project =` line), `x.np()` for network resources, `x.network()`, `x.subnet(key)`, `x.psa()`, `x.sa()`, `x.kms()`, `x.n()`, `x.uname()` and `x.protect()`.
+2. List the APIs the service needs in `apis`, and add every new type to `RES_INFO` in `learn.js` (`test.js` fails without it).
+3. Add an abbreviation in `ABBR` (`ui/ui.js`), a row in `ARCH_ROWS` (`ui/views.js`) and, if a module covers it, an entry in `MODULES`.
+
+### Verification performed
+
+On 2026-12-06 these runs had no errors and no unresolved references:
+- every service alone
+- all 57 together, in both single-project and Shared VPC mode and with the category layout
+- every preset and both landing zone templates
+- 312 variants that change one select or bool option at a time
+
+The argument and block names in the generated HCL were compared with the cached hashicorp/google Registry docs, and every name matched. The only exception is `node_config` in `google_container_node_pool`: its docs defer to the `google_container_cluster` schema, where every argument the studio uses is listed.
+
+**`terraform validate` has not been run on the GCP output**, so do that before relying on it. Nothing was applied to a real project.
+
+### GCP limitations
+
+- **Validation in the page is static only**, and provider and module versions are snapshots.
+- **Organization-level services** (folders, organization policies at org scope, tags, essential contacts, Shared VPC host) need an organization; personal accounts can use the single-project mode with the project parent set to "No organization".
+- **Not generated:** a VPN peer configuration on the on-premises side, Interconnect VLAN activation (it follows the partner's provisioning), managed SSL certificates for domains you do not control yet, VPC Service Controls perimeters and Cloud Identity groups.
+- **Generated code is a learning baseline:** review machine types, regions and costs. Spanner, AlloyDB, Interconnect, Filestore and GKE Standard node pools bill while idle.
