@@ -36,7 +36,7 @@
       </svg>
       <span><b>Terraform Studio</b><small>Infrastructure as Code for AWS, Azure and Google Cloud</small></span>
     </a>
-    <nav class="nav" id="siteNav" aria-label="Site"><a href="#what">What it does</a><a href="#clouds">Studios</a><a href="guide/">Guide</a><a href="tutorials/">Tutorials</a><a href="reference/">Reference</a><a href="#faq">FAQ</a></nav>
+    <nav class="nav" id="siteNav" aria-label="Site"><a href="#features">Features</a><a href="#clouds">Studios</a><a href="guide/">Guide</a><a href="tutorials/">Tutorials</a><a href="reference/">Reference</a><a href="#faq">FAQ</a></nav>
     <button class="btn ghost menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="btn ghost" id="themeBtn" type="button" title="Toggle dark or light mode" aria-label="Toggle dark or light mode"></button>
     <span data-user-slot></span>
@@ -87,20 +87,10 @@
     </div>
   </section>
 
-  <!-- 3. What it does: problem to solution -->
-  <section class="wrap sec" id="what" aria-labelledby="whatH">
-    <div class="sec-head"><span class="kicker">what it does</span><h2 id="whatH">Terraform without the blank page.</h2>
-      <p>Writing infrastructure code from scratch means reading many Registry pages, copying IDs between resources and hoping nothing insecure slipped in. The studio does the wiring and explains each piece, so you can focus on the design.</p></div>
-    <div class="ps-grid">
-      <article class="ps"><div class="ps-q"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9.5 13.5l5 5M14.5 13.5l-5 5"/></svg><div><span class="tag">the problem</span><h3>Hours spent wiring resources</h3></div></div><p>A VPC, subnets, route tables, NAT and security groups all have to reference each other correctly before anything works.</p><div class="ps-a"><span class="tag ok">with the studio</span><p>Select the services and the references are generated for you. Missing dependencies are suggested, and nothing is added without your confirmation.</p></div></article>
-      <article class="ps"><div class="ps-q"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M8 5v4M13 5v4"/></svg><div><span class="tag">the problem</span><h3>Documentation spread over many tabs</h3></div></div><p>Every resource has its own Registry page, argument list and quirks, and examples rarely match your setup.</p><div class="ps-a"><span class="tag ok">with the studio</span><p>Every generated block has a Learn panel. It explains the important arguments and attributes against your own code and links to the exact Registry page.</p></div></article>
-      <article class="ps"><div class="ps-q"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><span class="tag">the problem</span><h3>Unsafe copy-paste examples</h3></div></div><p>Snippets from the web often have hard-coded secrets, public buckets or open SSH.</p><div class="ps-a"><span class="tag ok">with the studio</span><p>No credentials or secrets are generated, and encryption and private access are on by default. Static checks flag leaks and risky settings before you download.</p></div></article>
-    </div>
-  </section>
 
   <!-- 4. Pick a cloud: the interactive cards -->
   <section class="wrap sec" id="clouds" aria-labelledby="cloudsH">
-    <div class="sec-head"><span class="kicker">choose a studio</span><h2 id="cloudsH">One workflow, three clouds.</h2>
+    <div class="sec-head"><h2 id="cloudsH">One workflow, three clouds.</h2>
       <p>Point at a provider to preview what it generates. Keyboard: <kbd>A</kbd> AWS, <kbd>Z</kbd> Azure, <kbd>G</kbd> Google Cloud, arrow keys to move, <kbd>Enter</kbd> to open.</p></div>
     <div class="duel trio" aria-label="Cloud providers">
 <!-- AWS -->
@@ -237,20 +227,20 @@
 
   <!-- 5. How it works -->
   <section class="wrap sec" id="how" aria-labelledby="howH">
-    <div class="sec-head"><span class="kicker">how it works</span><h2 id="howH">From idea to <code>terraform plan</code> in five steps.</h2></div>
+    <div class="sec-head"><h2 id="howH">From idea to <code>terraform plan</code> in five steps.</h2></div>
     <ol class="steps"><li class="step"><h3>Choose a cloud</h3><p>AWS, Azure or Google Cloud. All three studios work the same way.</p></li><li class="step"><h3>Pick services</h3><p>Use the catalog, start from an example architecture, or apply a landing zone template.</p></li><li class="step"><h3>Configure</h3><p>Settings in each panel become documented variables with defaults and validation.</p></li><li class="step"><h3>Review and learn</h3><p>Read and edit the generated files, look at the diagram and fix anything the checks flag.</p></li><li class="step"><h3>Download and run</h3><p>Get a ZIP and run <code>terraform init</code>, <code>validate</code> and <code>plan</code> in your own environment.</p></li></ol>
   </section>
 
   <!-- 6. Features -->
   <section class="wrap sec" id="features" aria-labelledby="featH">
-    <div class="sec-head"><span class="kicker">inside every studio</span><h2 id="featH">More than a code generator. A place to learn.</h2></div>
+    <div class="sec-head"><h2 id="featH">More than a code generator. A place to learn.</h2></div>
     <div class="feat-grid"><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><h3>Code that is wired together</h3><p>Resources reference each other, for example <code>subnet_id = aws_subnet.private["a"].id</code>. You don’t copy IDs between files. A dependency you leave out becomes an input variable.</p></article><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 8l3.5 7.5M16.5 8L13 15.5"/></svg><h3>Dependency suggestions</h3><p>Pick a database and the studio suggests the network, subnets and keys it needs. Nothing is added until you confirm.</p></article><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7M8 11h5"/></svg><h3>Learn every block</h3><p>Each resource opens a Learn panel. It covers what the resource does, the arguments you set, the attributes it returns and how state tracks it, and links to the exact Registry page.</p></article><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg><h3>Live architecture diagram</h3><p>A layered diagram of your selection, with traffic flow or Terraform dependencies. Click a box to configure it.</p></article><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Checks before you download</h3><p>Static checks for brackets, unresolved references, unused variables, naming, credential leaks and design mistakes such as overlapping subnets. They run in the browser, not with Terraform.</p></article><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg><h3>Landing zone designer</h3><p>Enterprise and standard templates for organizations, accounts or projects, policies, identity, networking and central logging. Every part stays editable afterwards.</p></article><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><h3>Registry module mapping</h3><p>See which official or verified Terraform modules cover each service, with version, required inputs and a starter <code>module</code> block.</p></article><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg><h3>CLI and authentication guide</h3><p>The init → validate → plan → apply workflow, the commands to run, and how to authenticate safely without keys: OIDC, managed identity or Workload Identity Federation.</p></article></div>
   </section>
 
   <!-- 7. What you get + landing zones -->
   <section class="wrap sec split" aria-labelledby="getH">
     <div>
-      <div class="sec-head left"><span class="kicker">what you download</span><h2 id="getH">A project you can read, commit and run.</h2>
+      <div class="sec-head left"><h2 id="getH">A project you can read, commit and run.</h2>
         <p>A conventional Terraform layout: one file per service, documented variables, outputs, an example <code>tfvars</code>, a <code>.gitignore</code> and a README with the exact commands to run.</p></div>
       <ul class="ticks">
         <li>Consistent naming and tags or labels on every resource</li>
@@ -273,7 +263,7 @@
   </section>
 
   <section class="wrap sec" aria-labelledby="lzH">
-    <div class="sec-head"><span class="kicker">landing zones</span><h2 id="lzH">Start from a governed foundation.</h2>
+    <div class="sec-head"><h2 id="lzH">Start from a governed foundation.</h2>
       <p>Each studio has a landing zone designer that follows its cloud’s own framework. Templates list every service before adding it, and every part stays an ordinary, editable service.</p></div>
     <div class="lz-grid">
       <article class="lz-card aws"><h3><span class="lg-chip"><svg class="lg" aria-hidden="true"><use href="#lg-aws"/></svg></span>AWS</h3><p class="fw">Well-Architected · Organizations · Control Tower</p><ul><li>Enterprise and Non-Enterprise templates</li><li>OUs, accounts and placement</li><li>Service control policies</li><li>Control Tower controls (Enterprise)</li></ul></article>
@@ -284,7 +274,7 @@
 
   <!-- 8. Who it is for -->
   <section class="wrap sec" aria-labelledby="whoH">
-    <div class="sec-head"><span class="kicker">who it helps</span><h2 id="whoH">Built for people learning and building cloud infrastructure.</h2></div>
+    <div class="sec-head"><h2 id="whoH">Built for people learning and building cloud infrastructure.</h2></div>
     <div class="who-grid">
       <article class="who"><h3>Learning Terraform</h3><p>See real, complete projects instead of isolated snippets, and learn resources, arguments, references, variables and state from your own code.</p></article>
       <article class="who"><h3>Cloud and platform engineers</h3><p>Start a new environment or proof of concept in minutes with secure defaults, then refine the code in your repository.</p></article>
@@ -294,7 +284,7 @@
 
   <!-- 9. FAQ -->
   <section class="wrap sec" id="faq" aria-labelledby="faqH">
-    <div class="sec-head"><span class="kicker">good to know</span><h2 id="faqH">Questions, answered honestly.</h2></div>
+    <div class="sec-head"><h2 id="faqH">Questions, answered honestly.</h2></div>
     <div class="faq"><details><summary>Does the studio create anything in my cloud account?</summary><p>No. It runs entirely in your browser and never connects to AWS, Azure or Google Cloud. Nothing exists until you run <code>terraform apply</code> yourself.</p></details><details><summary>Do I need to enter cloud credentials?</summary><p>No. The generated <code>providers.tf</code> contains no credentials either. Terraform picks up your identity from the CLI login or from your pipeline’s OIDC or Workload Identity setup.</p></details><details><summary>Is the generated code production-ready?</summary><p>Treat it as a well-structured starting point. It follows secure defaults and passes the studio’s static checks. Before you apply it, run <code>terraform validate</code> and <code>plan</code>, and review sizes, regions and costs.</p></details><details><summary>Where is my work stored?</summary><p>Your selections and edits are kept in your browser’s local storage. Sign-in (Google or GitHub) only decides who can open the studios.</p></details><details><summary>Which provider versions are targeted?</summary><p><code>hashicorp/aws</code> 6.x, <code>hashicorp/azurerm</code> 5.x and <code>hashicorp/google</code> 8.x. Each studio’s header lets you choose the version constraint written to <code>providers.tf</code>.</p></details><details><summary>What if I already have a VPC or network?</summary><p>Leave that service unselected. The generated code then asks for its ID through a variable instead of creating it.</p></details></div>
   </section>
 
@@ -319,7 +309,7 @@
       </svg><div><b>Terraform Studio</b><p>Learn and generate Terraform for AWS, Azure and Google Cloud.</p></div></div>
     <nav aria-label="Studios"><h4>Studios</h4><a href="aws/">AWS Studio</a><a href="azure/">Azure Studio</a><a href="gcp/">GCP Studio</a></nav>
     <nav aria-label="Learn"><h4>Learn</h4><a href="guide/">Terraform guide</a><a href="tutorials/">Tutorials</a><a href="reference/">Resource reference</a></nav>
-    <nav aria-label="Explore"><h4>Explore</h4><a href="#what">What it does</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Explore"><h4>Explore</h4><a href="#how">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a></nav>
   </div>
   <div class="wrap foot-bottom">
     <span>&copy; <span id="yr">2026</span> Ashu Saini | Created by Ashu Saini · Co-powered by Abhishek Chaurasia</span>

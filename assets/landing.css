@@ -49,17 +49,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 .sec-head kbd, .faq kbd { font: 600 11.5px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; background: var(--panel); border-radius: 5px; padding: 1px 6px; color: var(--ink); }
 .ic { width: 22px; height: 22px; flex: none; color: var(--plan); }
 
-/* problem -> solution */
-.ps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.ps { display: flex; flex-direction: column; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
-.ps-q { display: flex; gap: 12px; align-items: flex-start; }
-.ps-q .ic { width: 38px; height: 38px; padding: 8px; border-radius: 10px; background: color-mix(in srgb, var(--err) 10%, transparent); color: var(--err); }
-.ps h3 { margin: 4px 0 0; font-size: 16.5px; line-height: 1.3; }
-.ps > p { margin: 0; color: var(--muted); font-size: 14px; }
-.ps-a { margin-top: auto; border-top: 1px dashed var(--line); padding-top: 12px; }
-.ps-a p { margin: 6px 0 0; font-size: 14px; }
-.tag { font: 600 11px var(--mono); letter-spacing: .04em; text-transform: lowercase; color: var(--err); }
-.tag.ok { color: var(--ok); }
 
 /* how it works */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
@@ -77,7 +66,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 .feat .ic { width: 40px; height: 40px; padding: 9px; border-radius: 10px; background: var(--plan-soft); }
 .feat h3 { margin: 12px 0 6px; font-size: 15.5px; }
 .feat p { margin: 0; font-size: 13.5px; color: var(--muted); }
-.feat code, .ps code, .faq code { font-size: .84em; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 5px; padding: 0 4px; overflow-wrap: anywhere; }
+.feat code, .faq code { font-size: .84em; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 5px; padding: 0 4px; overflow-wrap: anywhere; }
 
 /* what you download */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
@@ -222,7 +211,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   .duel[data-active] .side:not(.on) { opacity: 1; filter: none; }
   .hero.hero-split, .split { grid-template-columns: 1fr; }
   .nav { display: none; }
-  .ps-grid, .lz-grid, .who-grid { grid-template-columns: 1fr; }
+  .lz-grid, .who-grid { grid-template-columns: 1fr; }
   .band { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .band > div:nth-child(4) { border-left: 0; } .band > div:nth-child(n+4) { border-top: 1px solid var(--line-2); }
   .foot-grid { grid-template-columns: 1fr 1fr; }
