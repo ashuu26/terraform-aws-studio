@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../src/styles.css">
 <link rel="stylesheet" href="../src/gcp/gcp.css">
 <!-- /build:css -->
+<link rel="stylesheet" href="../assets/feedback.css">
 <script src="../assets/auth-config.js"></script>
 <script defer src="../assets/auth.js"></script>
 <script defer src="../assets/backdrop.js"></script>
@@ -22,7 +23,7 @@
 <header class="top">
   <div class="top-inner">
     <div class="brand-row">
-      <div class="brand">
+      <a class="brand" href="../" title="Back to Terraform Studio home">
         <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
           <rect x="1" y="1" width="38" height="38" rx="9" fill="var(--plan)"/>
           <path d="M13 23.5a7 7 0 0 1 2.2-11.2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M15.2 12.3A7 7 0 0 1 25 15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M14 27h14a5 5 0 0 0 0-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
@@ -32,7 +33,7 @@
           <p>Google Cloud Provider | Terraform Registry | Infrastructure as Code</p>
           <p class="byline">&copy; 2026 Created by Ashu Saini · Co-powered by Abhishek Chaurasia</p>
         </div>
-      </div>
+      </a>
       <div class="controls">
         <label class="prov-switch" title="Switch cloud provider">Provider
           <select class="inp" id="provSwitch" onchange="if(this.value!=='gcp')location.href='../'+this.value+'/'"><option value="gcp" selected>Google Cloud</option><option value="aws">AWS</option><option value="azure">Microsoft Azure</option></select></label>
@@ -47,6 +48,7 @@
           <kbd aria-hidden="true">/</kbd>
         </div>
         <button class="btn ghost" id="themeBtn" title="Toggle dark or light mode" aria-label="Toggle dark or light mode"></button>
+        <button class="btn ghost" type="button" data-feedback title="Report an issue or send feedback to the team">Feedback</button>
         <button class="btn" id="resetBtn">Reset</button>
         <button class="btn primary" id="genBtnTop">Generate Terraform</button>
         <span data-user-slot></span>
@@ -64,6 +66,7 @@
 <footer class="site-foot">
   <span>&copy; <span id="yr">2026</span> Ashu Saini | Created by Ashu Saini · Co-powered by Abhishek Chaurasia</span>
   <span class="hint">Not affiliated with Google or HashiCorp. Terraform and Google Cloud are trademarks of their respective owners.</span>
+  <span><button type="button" class="fb-link" data-feedback>Report an issue or send feedback</button></span>
 </footer>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -145,5 +148,7 @@
 <script src="../src/gcp/ui/ui.js"></script>
 <script src="../src/gcp/ui/views.js"></script>
 <!-- /build:js -->
+<script src="../assets/feedback-config.js"></script>
+<script src="../assets/feedback.js"></script>
 </body>
 </html>

@@ -89,6 +89,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .top-inner { max-width: 1600px; margin: 0 auto; padding: 12px 20px 0; }
 .brand-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; min-width: 0; }
+a.brand { color: inherit; text-decoration: none; border-radius: 10px; }
+a.brand:hover h1 { color: var(--plan); }
+a.brand:focus-visible { outline: 3px solid var(--plan-soft); outline-offset: 4px; }
 .logo { width: 38px; height: 38px; flex: none; }
 .brand h1 { font-size: 19px; line-height: 1.2; margin: 0; letter-spacing: -.01em; }
 .brand p { margin: 0; font-size: 13px; color: var(--muted); }

@@ -17,6 +17,7 @@ An interactive studio for learning the `hashicorp/aws`, `hashicorp/azurerm` and 
 | `gcp/index.html` | The Google Cloud studio page, loading `src/styles.css`, `src/gcp/gcp.css` and the `src/gcp/` scripts. Requires sign-in. See [Terraform GCP Studio](#terraform-gcp-studio). |
 | `assets/auth-config.js` | Firebase web app settings, enabled providers and optional email allow-lists. |
 | `assets/auth.js`, `assets/theme.js`, `assets/site.css` | Sign-in logic and page gate, shared light/dark theme, styles for the landing and login pages. |
+| `assets/feedback-config.js`, `assets/feedback.js`, `assets/feedback.css` | Feedback form on every page and studio: report a problem, suggest an improvement or ask a question. See [Feedback form](#feedback-form). |
 | `assets/aws-icon.png`, `assets/favicon.svg` | AWS studio icon; site, Azure and GCP studio icon. |
 | `src/styles.css` | Studio styles shared by all three studios. |
 | `src/aws/`, `src/azure/`, `src/gcp/` | Studio sources, one file per service (see [Source layout](#source-layout)). |
@@ -87,6 +88,24 @@ Visitors land on `index.html` and choose AWS, Azure or Google Cloud. Opening a s
 If someone signs in with GitHub and Google using the same email, Firebase rejects the second method by default (`account-exists-with-different-credential`), and the login page explains this. To let one person use both, change *Authentication > Settings > User account linking* to "Create multiple accounts for each identity provider".
 
 **What the gate protects.** This is a static site, so the check runs in the browser. It decides who gets the studio experience, but the HTML and JavaScript files are still public to anyone who requests them directly. Don't put secrets or private data in the studio files. For real access control, host the site behind a server-side check such as Firebase Hosting with a function, Cloudflare Access or Azure Static Web Apps authentication.
+
+## Feedback form
+
+Every page, including the sign-in page and the three studios, has a **Feedback** button in the bottom-right corner. Each studio also has a Feedback button in its header, and the footers have a "Send feedback" link. Any element with a `data-feedback` attribute, or a link to `#feedback`, also opens the form.
+
+The form asks for:
+- the kind of report: a problem, an improvement or a question
+- the area: AWS, Azure or GCP Studio, the learning pages, or the site in general (filled in from the current page)
+- a summary and details, plus steps to reproduce for problems
+- a reply email (required), prefilled for signed-in users
+
+In a studio, the reporter can also attach their setup: the selected services, Terraform and provider versions, region and layout. Field values are never attached. The page address and browser type are always included, and the form asks people not to paste secrets.
+
+Reports go to every address in `recipients` in `assets/feedback-config.js`. The addresses are stored encoded, so none is readable in the page source or shown in the form. To change one, run `node assets/feedback.js --encode name@example.com` and paste the result into the list. The browser posts each report to [FormSubmit](https://formsubmit.co). FormSubmit emails it as a table to the first address and copies it to the others, with Reply-To set to the reporter.
+
+**One-time activation.** The first report sends an activation email to the first address only. Open it and click *Activate form*. After that, every report reaches all addresses. FormSubmit then emails a random alias for the first address. Put it in `formsubmitAlias` to keep that address out of the page source too.
+
+If a send fails, the form keeps the report and asks the person to try again. A hidden honeypot field filters simple bots, and each browser can send one report a minute. Reports pass through FormSubmit's servers. For full control over that data, point the form at your own endpoint, such as a Firebase function.
 
 ## Build and test
 

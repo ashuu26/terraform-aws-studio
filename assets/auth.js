@@ -85,6 +85,8 @@ function injectChipStyles() {
 }
 
 function renderUserSlots(user, doSignOut) {
+  // Shared with the feedback form so it can prefill the reporter's email.
+  window.TF_STUDIO_USER = user ? Object.freeze({ displayName: user.displayName || '', email: user.email || '', preview: !!user.preview }) : null;
   const slots = document.querySelectorAll('[data-user-slot]');
   if (!slots.length) return;
   injectChipStyles();
