@@ -3,6 +3,8 @@
    commonly used subset of each resource's Registry page (checked against
    the azurerm 5.x schema by test.js), not the full schema.
    ========================================================================== */
+
+'use strict';
 const RES_INFO = {
   azurerm_resource_group: ['A container for resources that share a lifecycle. Deleting the group deletes everything in it.', ['name', 'location', 'tags', 'managed_by'], ['id', 'name', 'location']],
   azurerm_management_group: ['A node in the management group hierarchy above subscriptions. Policies and roles assigned here are inherited below.', ['name', 'display_name', 'parent_management_group_id', 'subscription_ids'], ['id', 'tenant_scoped_id']],

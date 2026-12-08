@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="required">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terraform GCP Studio</title>
+<meta name="description" content="Design a Google Cloud architecture, configure services, and generate a hashicorp/google Terraform project where every resource references the others.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<!-- build:css -->
+<link rel="stylesheet" href="../src/styles.css">
+<link rel="stylesheet" href="../src/gcp/gcp.css">
+<!-- /build:css -->
+<link rel="stylesheet" href="../assets/feedback.css">
+<script src="../assets/auth-config.js"></script>
+<script defer src="../assets/auth.js"></script>
+<script defer src="../assets/backdrop.js"></script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand-row">
+      <a class="brand" href="../" title="Back to Terraform Studio home">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="9" fill="var(--plan)"/>
+          <path d="M13 23.5a7 7 0 0 1 2.2-11.2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M15.2 12.3A7 7 0 0 1 25 15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M14 27h14a5 5 0 0 0 0-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+        </svg>
+        <div>
+          <h1>Terraform GCP Studio</h1>
+          <p>Google Cloud Provider | Terraform Registry | Infrastructure as Code</p>
+          <p class="byline">&copy; 2026 Created by Ashu Saini · Co-powered by Abhishek Chaurasia</p>
+        </div>
+      </a>
+      <div class="controls">
+        <label class="prov-switch" title="Switch cloud provider">Provider
+          <select class="inp" id="provSwitch" onchange="if(this.value!=='gcp')location.href='../'+this.value+'/'"><option value="gcp" selected>Google Cloud</option><option value="aws">AWS</option><option value="azure">Microsoft Azure</option></select></label>
+        <label class="ctl" title="Sets required_version in providers.tf">Terraform
+          <select class="inp" id="tfVersion"></select></label>
+        <label class="ctl" id="provCtl">Google provider
+          <select class="inp" id="provVersion"></select></label>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <label class="sr" for="q">Search Google Cloud services, google resources or keywords</label>
+          <input class="inp" id="q" type="search" placeholder="Search services or google_ resources" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+        <button class="btn ghost" id="themeBtn" title="Toggle dark or light mode" aria-label="Toggle dark or light mode"></button>
+        <button class="btn ghost" type="button" data-feedback title="Report an issue or send feedback to the team">Feedback</button>
+        <button class="btn" id="resetBtn">Reset</button>
+        <button class="btn primary" id="genBtnTop">Generate Terraform</button>
+        <span data-user-slot></span>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Studio sections" id="tabs"></nav>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" tabindex="-1"></main>
+  <aside class="panel summary" id="summary" aria-label="Project summary"></aside>
+</div>
+
+<footer class="site-foot">
+  <span>&copy; <span id="yr">2026</span> Ashu Saini | Created by Ashu Saini · Co-powered by Abhishek Chaurasia</span>
+  <span class="hint">Not affiliated with Google or HashiCorp. Terraform and Google Cloud are trademarks of their respective owners.</span>
+  <span><button type="button" class="fb-link" data-feedback>Report an issue or send feedback</button></span>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<section class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden></section>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<!-- Studio sources, in manifest order. Run python3 src/build.py after changing src/gcp/manifest.json. -->
+<!-- build:js -->
+<script src="../src/gcp/core.js"></script>
+<script src="../src/gcp/services/landingzone/_category.js"></script>
+<script src="../src/gcp/services/landingzone/project.js"></script>
+<script src="../src/gcp/services/landingzone/project_services.js"></script>
+<script src="../src/gcp/services/landingzone/folders.js"></script>
+<script src="../src/gcp/services/landingzone/org_policy.js"></script>
+<script src="../src/gcp/services/landingzone/iam.js"></script>
+<script src="../src/gcp/services/landingzone/budget.js"></script>
+<script src="../src/gcp/services/landingzone/essential_contacts.js"></script>
+<script src="../src/gcp/services/landingzone/tags.js"></script>
+<script src="../src/gcp/services/networking/_category.js"></script>
+<script src="../src/gcp/services/networking/vpc.js"></script>
+<script src="../src/gcp/services/networking/subnet.js"></script>
+<script src="../src/gcp/services/networking/firewall.js"></script>
+<script src="../src/gcp/services/networking/cloud_nat.js"></script>
+<script src="../src/gcp/services/networking/static_ip.js"></script>
+<script src="../src/gcp/services/networking/lb_https.js"></script>
+<script src="../src/gcp/services/networking/lb_internal.js"></script>
+<script src="../src/gcp/services/networking/cloud_armor.js"></script>
+<script src="../src/gcp/services/networking/cloud_dns.js"></script>
+<script src="../src/gcp/services/networking/private_service_access.js"></script>
+<script src="../src/gcp/services/networking/psc_googleapis.js"></script>
+<script src="../src/gcp/services/networking/ha_vpn.js"></script>
+<script src="../src/gcp/services/networking/interconnect.js"></script>
+<script src="../src/gcp/services/networking/hub_spoke.js"></script>
+<script src="../src/gcp/services/networking/shared_vpc.js"></script>
+<script src="../src/gcp/services/networking/vpc_connector.js"></script>
+<script src="../src/gcp/services/compute/_category.js"></script>
+<script src="../src/gcp/services/compute/service_account.js"></script>
+<script src="../src/gcp/services/compute/instance.js"></script>
+<script src="../src/gcp/services/compute/disk.js"></script>
+<script src="../src/gcp/services/compute/mig.js"></script>
+<script src="../src/gcp/services/compute/gke.js"></script>
+<script src="../src/gcp/services/compute/artifact_registry.js"></script>
+<script src="../src/gcp/services/compute/cloud_run.js"></script>
+<script src="../src/gcp/services/compute/cloud_functions.js"></script>
+<script src="../src/gcp/services/storage/_category.js"></script>
+<script src="../src/gcp/services/storage/gcs_bucket.js"></script>
+<script src="../src/gcp/services/storage/filestore.js"></script>
+<script src="../src/gcp/services/storage/pubsub.js"></script>
+<script src="../src/gcp/services/storage/kms.js"></script>
+<script src="../src/gcp/services/storage/secret_manager.js"></script>
+<script src="../src/gcp/services/database/_category.js"></script>
+<script src="../src/gcp/services/database/cloudsql_postgres.js"></script>
+<script src="../src/gcp/services/database/cloudsql_mysql.js"></script>
+<script src="../src/gcp/services/database/alloydb.js"></script>
+<script src="../src/gcp/services/database/spanner.js"></script>
+<script src="../src/gcp/services/database/firestore.js"></script>
+<script src="../src/gcp/services/database/bigtable.js"></script>
+<script src="../src/gcp/services/database/memorystore.js"></script>
+<script src="../src/gcp/services/database/bigquery.js"></script>
+<script src="../src/gcp/services/backup/_category.js"></script>
+<script src="../src/gcp/services/backup/backup_vault.js"></script>
+<script src="../src/gcp/services/backup/vm_backup.js"></script>
+<script src="../src/gcp/services/backup/snapshot_schedule.js"></script>
+<script src="../src/gcp/services/backup/gke_backup.js"></script>
+<script src="../src/gcp/services/monitoring/_category.js"></script>
+<script src="../src/gcp/services/monitoring/log_bucket.js"></script>
+<script src="../src/gcp/services/monitoring/log_sink.js"></script>
+<script src="../src/gcp/services/monitoring/log_metric.js"></script>
+<script src="../src/gcp/services/monitoring/notification_channel.js"></script>
+<script src="../src/gcp/services/monitoring/alert_policy.js"></script>
+<script src="../src/gcp/services/monitoring/uptime_check.js"></script>
+<script src="../src/gcp/services/monitoring/dashboard.js"></script>
+<script src="../src/gcp/services/monitoring/audit_logs.js"></script>
+<script src="../src/gcp/engine.js"></script>
+<script src="../src/gcp/learn.js"></script>
+<script src="../src/gcp/presets.js"></script>
+<script src="../src/gcp/ui/lz.js"></script>
+<script src="../src/gcp/ui/ui.js"></script>
+<script src="../src/gcp/ui/views.js"></script>
+<!-- /build:js -->
+<script src="../assets/feedback-config.js"></script>
+<script src="../assets/feedback.js"></script>
+</body>
+</html>

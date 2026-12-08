@@ -1,0 +1,45 @@
+# Copy to terraform.tfvars and adjust. Never put service account keys, passwords or shared secrets here:
+# pass sensitive inputs as TF_VAR_<name> environment variables from Secret Manager or your CI secret store.
+
+# project_id = "tfstudio-dev"
+# region = "asia-southeast1"
+# project_name = "tfstudio"
+# environment = "dev"
+# additional_labels = {}
+# deletion_protection = true
+billing_account = "REPLACE_ME" # required
+org_id = "REPLACE_ME" # required
+# allowed_locations = ["in:asia-locations"]
+# iam_bindings = [
+#   {
+#     role = "roles/viewer"
+#     member = "group:platform-team@example.com"
+#   },
+#   {
+#     role = "roles/logging.viewer"
+#     member = "group:sre@example.com"
+#   },
+# ]
+# budget_amount = 100
+# subnets = {
+#   app = {
+#     cidr = "10.10.0.0/20"
+#     secondary = {}
+#   }
+#   data = {
+#     cidr = "10.10.16.0/20"
+#     secondary = {}
+#   }
+# }
+# flow_log_sampling = 0.5
+# workload_roles = ["roles/logging.logWriter", "roles/monitoring.metricWriter", "roles/cloudtrace.agent"]
+# vm_count = 1
+# vm_machine_type = "e2-small"
+# vm_image = "debian-cloud/debian-12"
+# vm_disk_gb = 20
+# data_disk_gb = 100
+# pg_tier = "db-custom-2-7680"
+# pg_database_name = "app"
+# backup_min_retention_days = 7
+# log_retention_days = 90
+# alert_emails = ["oncall@example.com"]

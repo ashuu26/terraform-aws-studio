@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="optional">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terraform guide · Terraform Studio</title>
+<meta name="description" content="A practical, cloud-neutral guide to Terraform: workflow, HCL, providers, resources, variables, state, modules, safe changes and authentication for AWS, Azure and Google Cloud.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/landing.css">
+<link rel="stylesheet" href="../assets/pages.css">
+<link rel="stylesheet" href="../assets/feedback.css">
+<script src="../assets/theme.js"></script>
+<script src="../assets/auth-config.js"></script>
+<script defer src="../assets/auth.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/backdrop.js"></script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="9" fill="var(--plan)"/>
+        <path d="M9 12.5l7 4v8l-7-4z" fill="#fff" opacity=".55"/><path d="M17.5 17.5l7-4v8l-7 4z" fill="#fff"/><path d="M17.5 27l7-4v8l-7-4z" fill="#fff" opacity=".8"/><path d="M26 12.5l6-3.5v8l-6 3.5z" fill="#fff" opacity=".7"/>
+      </svg>
+      <span><b>Terraform Studio</b><small>Infrastructure as Code for AWS, Azure and Google Cloud</small></span>
+    </a>
+    <nav class="nav" id="siteNav" aria-label="Site"><a href="../#features">Features</a><a href="../#clouds">Studios</a><a href="../guide/" aria-current="page">Guide</a><a href="../tutorials/">Tutorials</a><a href="../reference/">Reference</a><a href="../#faq">FAQ</a></nav>
+    <button class="btn ghost menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="btn ghost" id="themeBtn" type="button" title="Toggle dark or light mode" aria-label="Toggle dark or light mode"></button>
+    <span data-user-slot></span>
+  </div>
+</header>
+
+<main>
+  <section class="wrap page-hero">
+    <span class="kicker">terraform guide</span>
+    <h1>Terraform, explained with real examples.</h1>
+    <p class="lead">Everything you need to read, write and safely run Terraform: the workflow, the language, state and authentication. Examples switch between AWS, Azure and Google Cloud; pick your cloud once and every example follows.</p>
+  </section>
+
+  <div class="wrap doc-layout">
+    <aside class="toc" aria-label="Guide contents"><details open><summary>Contents</summary><nav><a href="#what">What Terraform is</a><a href="#workflow">The core workflow</a><a href="#files">How a project is organised</a><a href="#hcl">HCL syntax basics</a><a href="#providers">Providers and versions</a><a href="#resources">Resources and data sources</a><a href="#references">References and dependencies</a><a href="#variables">Variables, locals and outputs</a><a href="#loops">count and for_each</a><a href="#expressions">Expressions and functions</a><a href="#state">State and remote backends</a><a href="#modules">Modules</a><a href="#lifecycle">Changing infrastructure safely</a><a href="#auth">Authentication without secrets</a><a href="#environments">Working with environments</a><a href="#checklist">Checklist before you apply</a></nav></details>
+      <div class="cloud-pick" role="group" aria-label="Cloud for examples"><span>Examples for</span><div class="seg"><button type="button" data-pick="aws">AWS</button><button type="button" data-pick="azure">Azure</button><button type="button" data-pick="gcp">GCP</button></div></div></aside>
+    <article class="doc"><section class="doc-sec" id="what"><h2><a class="anchor" href="#what" aria-hidden="true">#</a>What Terraform is</h2>
+<p>Terraform is a tool that reads text files describing the infrastructure you want, such as networks, virtual machines, databases and permissions. It compares them with what already exists in your cloud account and makes only the changes needed to match. You describe the <b>end state</b>; Terraform works out the steps and their order.</p>
+<ul class="pts">
+<li><b>Declarative:</b> you write <i>what</i> should exist, not the API calls to create it.</li>
+<li><b>Repeatable:</b> the same files build identical dev, test and prod environments.</li>
+<li><b>Reviewable:</b> changes go through version control and <code>terraform plan</code> shows exactly what will happen before anything changes.</li>
+<li><b>Multi-cloud:</b> one language and workflow for AWS, Azure, Google Cloud and hundreds of other platforms, each through its own <i>provider</i>.</li>
+</ul></section><section class="doc-sec" id="workflow"><h2><a class="anchor" href="#workflow" aria-hidden="true">#</a>The core workflow</h2>
+<p>Every Terraform project follows the same loop. Each command catches a different class of problem before anything changes in your account.</p>
+<ol class="flowlist">
+<li><code>terraform init</code><span>Downloads the providers and modules, and connects to the state backend. Run it once per folder, and again after changing providers or the backend.</span></li>
+<li><code>terraform fmt</code><span>Rewrites files into the canonical style. It doesn't change their meaning.</span></li>
+<li><code>terraform validate</code><span>Checks syntax, types, references and required arguments against the provider schema, without contacting the cloud.</span></li>
+<li><code>terraform plan -out=tfplan</code><span>Reads the real infrastructure and shows what would be created, changed or destroyed. Read it carefully, especially every <code>-/+ replace</code> line.</span></li>
+<li><code>terraform apply tfplan</code><span>Makes exactly the changes shown in the saved plan.</span></li>
+<li><code>terraform destroy</code><span>Removes everything the configuration manages. Use it to clean up learning environments.</span></li>
+</ol>
+<div class="callout"><b>Tip:</b> saving the plan with <code>-out</code> and applying that file guarantees that what you reviewed is what runs.</div></section><section class="doc-sec" id="files"><h2><a class="anchor" href="#files" aria-hidden="true">#</a>How a project is organised</h2>
+<p>Terraform loads every <code>.tf</code> file in a folder as one configuration, so file names are only for people. The studios use this conventional layout:</p>
+<table class="tbl"><thead><tr><th>File</th><th>Holds</th></tr></thead><tbody>
+<tr><td><code>providers.tf</code></td><td>Terraform and provider version constraints, plus provider settings. No credentials.</td></tr>
+<tr><td><code>variables.tf</code></td><td>Every input, with a type, description, default and validation.</td></tr>
+<tr><td><code>locals.tf</code></td><td>Values computed once, such as name prefixes and common tags or labels.</td></tr>
+<tr><td><code>data.tf</code></td><td>Read-only lookups of things that already exist.</td></tr>
+<tr><td><code>&lt;service&gt;.tf</code></td><td>The resources for one service, for example <code>vpc.tf</code> or <code>cloud_run.tf</code>.</td></tr>
+<tr><td><code>outputs.tf</code></td><td>Values printed after apply and readable by other configurations.</td></tr>
+<tr><td><code>terraform.tfvars</code></td><td>Your values for the variables. Not committed when it holds environment-specific data.</td></tr>
+<tr><td><code>.terraform.lock.hcl</code></td><td>Exact provider versions and checksums. Commit it.</td></tr>
+</tbody></table></section><section class="doc-sec" id="hcl"><h2><a class="anchor" href="#hcl" aria-hidden="true">#</a>HCL syntax basics</h2>
+<p>Terraform files use HCL. Everything is a <b>block</b> with a type, zero or more labels and a body of <b>arguments</b> (<code>name = value</code>) and nested blocks.</p>
+<pre class="code"># block type   label 1 (resource type)   label 2 (your local name)
+resource       "aws_s3_bucket"           "logs" {
+  bucket = "my-team-logs-1a2b3c"          # argument: string
+  tags = {                                # argument: map
+    team = "platform"
+  }
+}</pre>
+<ul class="pts">
+<li><b>Strings</b> use double quotes; insert values with <code>"${var.env}-app"</code>.</li>
+<li><b>Types:</b> <code>string</code>, <code>number</code>, <code>bool</code>, <code>list(...)</code>, <code>map(...)</code> and <code>object({...})</code>.</li>
+<li><b>Comments:</b> <code>#</code> or <code>//</code> for one line, <code>/* ... */</code> for several.</li>
+<li><b>Multi-line text:</b> heredocs, <code>&lt;&lt;-EOT ... EOT</code>, for scripts and policies.</li>
+</ul></section><section class="doc-sec" id="providers"><h2><a class="anchor" href="#providers" aria-hidden="true">#</a>Providers and versions</h2>
+<p>A provider is a plugin that teaches Terraform one platform's API. Pin a version range so upgrades happen only when you choose. <code>~&gt; 6.0</code> means "6.0 or newer, but below 7.0".</p>
+<div class="codetabs" role="group" aria-label="Provider configuration"><div class="ct-bar" role="tablist"><button type="button" role="tab" data-cloud="aws">AWS</button><button type="button" role="tab" data-cloud="azure">Azure</button><button type="button" role="tab" data-cloud="gcp">Google Cloud</button></div><pre class="code" data-cloud="aws">terraform {
+  required_version = "&gt;= 1.8.0"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~&gt; 6.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.region
+  default_tags {
+    tags = local.common_tags   # applied to every taggable resource
+  }
+}</pre><pre class="code" data-cloud="azure">terraform {
+  required_version = "&gt;= 1.11.0"
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~&gt; 5.0"
+    }
+  }
+}
+
+provider "azurerm" {
+  features {}                         # required, even when empty
+  subscription_id = var.subscription_id
+}</pre><pre class="code" data-cloud="gcp">terraform {
+  required_version = "&gt;= 1.11.0"
+  required_providers {
+    google = {
+      source  = "hashicorp/google"
+      version = "~&gt; 8.0"
+    }
+  }
+}
+
+provider "google" {
+  region         = var.region
+  default_labels = local.common_labels
+}</pre></div>
+<div class="callout warn"><b>Never</b> put access keys, client secrets or service account key files in the provider block. See <a href="#auth">authentication</a>.</div></section><section class="doc-sec" id="resources"><h2><a class="anchor" href="#resources" aria-hidden="true">#</a>Resources and data sources</h2>
+<p>A <b>resource</b> is something Terraform creates and owns. A <b>data source</b> only reads something that already exists. Every resource has an <b>address</b>, <code>type.name</code>, which is how you refer to it.</p>
+<div class="codetabs" role="group" aria-label="Resources"><div class="ct-bar" role="tablist"><button type="button" role="tab" data-cloud="aws">AWS</button><button type="button" role="tab" data-cloud="azure">Azure</button><button type="button" role="tab" data-cloud="gcp">Google Cloud</button></div><pre class="code" data-cloud="aws">resource "aws_vpc" "main" {
+  cidr_block           = "10.0.0.0/16"
+  enable_dns_hostnames = true
+}
+
+# Read-only lookup: the AZs available in this region
+data "aws_availability_zones" "available" {
+  state = "available"
+}</pre><pre class="code" data-cloud="azure">resource "azurerm_resource_group" "main" {
+  name     = "rg-app-dev"
+  location = var.location
+}
+
+resource "azurerm_virtual_network" "main" {
+  name                = "vnet-app-dev"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  address_space       = ["10.1.0.0/16"]
+}</pre><pre class="code" data-cloud="gcp">resource "google_compute_network" "main" {
+  name                    = "vpc-app-dev"
+  project                 = var.project_id
+  auto_create_network     = false   # declare every subnet yourself
+  routing_mode            = "GLOBAL"
+}
+
+data "google_compute_zones" "available" {
+  project = var.project_id
+  region  = var.region
+}</pre></div>
+<p>After creation, a resource exposes <b>attributes</b> such as <code>id</code>, <code>arn</code> or <code>self_link</code>. Other blocks read them.</p></section><section class="doc-sec" id="references"><h2><a class="anchor" href="#references" aria-hidden="true">#</a>References and dependencies</h2>
+<p>When one block uses another block's attribute, Terraform knows the order to create them. You almost never need to declare dependencies yourself.</p>
+<div class="codetabs" role="group" aria-label="References"><div class="ct-bar" role="tablist"><button type="button" role="tab" data-cloud="aws">AWS</button><button type="button" role="tab" data-cloud="azure">Azure</button><button type="button" role="tab" data-cloud="gcp">Google Cloud</button></div><pre class="code" data-cloud="aws">resource "aws_subnet" "app" {
+  vpc_id     = aws_vpc.main.id      # reference → the VPC is created first
+  cidr_block = cidrsubnet(aws_vpc.main.cidr_block, 8, 1)
+}</pre><pre class="code" data-cloud="azure">resource "azurerm_subnet" "app" {
+  name                 = "snet-app"
+  resource_group_name  = azurerm_resource_group.main.name
+  virtual_network_name = azurerm_virtual_network.main.name   # reference
+  address_prefixes     = ["10.1.1.0/24"]
+}</pre><pre class="code" data-cloud="gcp">resource "google_compute_subnetwork" "app" {
+  name          = "snet-app"
+  project       = var.project_id
+  region        = var.region
+  network       = google_compute_network.main.id   # reference
+  ip_cidr_range = "10.10.1.0/24"
+}</pre></div>
+<p>Use <code>depends_on</code> only for hidden dependencies that no attribute shows, such as a permission that must exist before a service can use a key.</p></section><section class="doc-sec" id="variables"><h2><a class="anchor" href="#variables" aria-hidden="true">#</a>Variables, locals and outputs</h2>
+<p><b>Variables</b> are inputs, <b>locals</b> are named expressions computed inside the configuration, and <b>outputs</b> are results you publish.</p>
+<pre class="code">variable "environment" {
+  type        = string
+  description = "Deployment environment"
+  default     = "dev"
+  validation {
+    condition     = contains(["dev", "test", "prod"], var.environment)
+    error_message = "environment must be dev, test or prod."
+  }
+}
+
+variable "db_password" {
+  type      = string
+  sensitive = true          # hidden in plan output; supply via TF_VAR_db_password
+}
+
+locals {
+  name_prefix = "${var.project}-${var.environment}"
+}
+
+output "vpc_id" {
+  value       = aws_vpc.main.id
+  description = "ID of the VPC"
+}</pre>
+<p>Set values in <code>terraform.tfvars</code>, with <code>-var-file=prod.tfvars</code>, or through <code>TF_VAR_name</code> environment variables. Use environment variables for secrets.</p></section><section class="doc-sec" id="loops"><h2><a class="anchor" href="#loops" aria-hidden="true">#</a>count and for_each</h2>
+<p>Create several similar resources from one block. Prefer <code>for_each</code> with a map. Its instances are keyed by name, so removing one item doesn't renumber and recreate the others.</p>
+<pre class="code">variable "subnets" {
+  default = {
+    app  = "10.0.1.0/24"
+    data = "10.0.2.0/24"
+  }
+}
+
+resource "aws_subnet" "this" {
+  for_each   = var.subnets
+  vpc_id     = aws_vpc.main.id
+  cidr_block = each.value
+  tags       = { Name = each.key }
+}
+
+# Address one instance:   aws_subnet.this["app"].id
+# Collect all of them:    [for s in aws_subnet.this : s.id]</pre>
+<p><code>count = var.enabled ? 1 : 0</code> is the usual way to make a resource optional.</p></section><section class="doc-sec" id="expressions"><h2><a class="anchor" href="#expressions" aria-hidden="true">#</a>Expressions and functions</h2>
+<pre class="code"># Conditional
+instance_type = var.environment == "prod" ? "m7i.large" : "t3.micro"
+
+# for expression: list → map
+subnet_ids = { for k, s in aws_subnet.this : k =&gt; s.id }
+
+# Useful built-in functions
+merge(local.common_tags, { Name = "web" })    # combine maps
+cidrsubnet("10.0.0.0/16", 8, 2)               # → "10.0.2.0/24"
+lookup(var.sizes, var.environment, "small")   # map lookup with default
+jsonencode({ Version = "2012-10-17" })        # build JSON policies safely
+coalesce(var.name, local.default_name)        # first non-empty value</pre>
+<p>Try expressions interactively with <code>terraform console</code>.</p></section><section class="doc-sec" id="state"><h2><a class="anchor" href="#state" aria-hidden="true">#</a>State and remote backends</h2>
+<p>Terraform records which real resource belongs to each address in a <b>state file</b>. Without state it can't know what it manages. Treat state as sensitive, because it can contain secrets, and store it remotely with locking when more than one person or pipeline runs Terraform.</p>
+<div class="codetabs" role="group" aria-label="Remote backend"><div class="ct-bar" role="tablist"><button type="button" role="tab" data-cloud="aws">AWS</button><button type="button" role="tab" data-cloud="azure">Azure</button><button type="button" role="tab" data-cloud="gcp">Google Cloud</button></div><pre class="code" data-cloud="aws">terraform {
+  backend "s3" {
+    bucket       = "my-terraform-state"
+    key          = "app/dev/terraform.tfstate"
+    region       = "ap-southeast-1"
+    encrypt      = true
+    use_lockfile = true   # native S3 state locking
+  }
+}</pre><pre class="code" data-cloud="azure">terraform {
+  backend "azurerm" {
+    resource_group_name  = "rg-tfstate"
+    storage_account_name = "sttfstate1a2b3c"
+    container_name       = "tfstate"
+    key                  = "app/dev.terraform.tfstate"
+    use_azuread_auth     = true   # no storage keys
+  }
+}</pre><pre class="code" data-cloud="gcp">terraform {
+  backend "gcs" {
+    bucket = "my-terraform-state"
+    prefix = "app/dev"
+  }
+}</pre></div>
+<ul class="pts"><li>Never edit state by hand. Use <code>terraform state list</code>, <code>state show</code> and <code>state mv</code>, or <code>moved</code> blocks.</li><li>Never commit <code>*.tfstate</code> files. The studios' <code>.gitignore</code> already excludes them.</li><li>Create the state bucket or storage account once, separately, before the projects that use it.</li></ul></section><section class="doc-sec" id="modules"><h2><a class="anchor" href="#modules" aria-hidden="true">#</a>Modules</h2>
+<p>A module is a folder of Terraform files with its own variables and outputs. Every configuration is a <i>root module</i>; you call other modules to reuse patterns.</p>
+<pre class="code">module "network" {
+  source  = "./modules/network"     # local folder, or a registry address with a version
+  name    = local.name_prefix
+  cidr    = "10.0.0.0/16"
+}
+
+resource "aws_instance" "web" {
+  subnet_id = module.network.private_subnet_ids[0]   # read a module output
+  # ...
+}</pre>
+<p>The studios generate plain resources so you can see every argument. Their <b>Modules</b> tab shows which community or verified modules cover each service, once you're ready to package your own patterns.</p></section><section class="doc-sec" id="lifecycle"><h2><a class="anchor" href="#lifecycle" aria-hidden="true">#</a>Changing infrastructure safely</h2>
+<pre class="code">resource "aws_db_instance" "main" {
+  # ...
+  deletion_protection = true
+  lifecycle {
+    prevent_destroy       = true        # plan fails instead of deleting
+    create_before_destroy = false
+    ignore_changes        = [tags["LastPatched"]]
+  }
+}
+
+# Rename an address without destroying the resource
+moved {
+  from = aws_instance.web
+  to   = aws_instance.app
+}
+
+# Bring an existing resource under management
+import {
+  to = aws_s3_bucket.logs
+  id = "my-existing-logs-bucket"
+}</pre>
+<ul class="pts"><li>Read every <code>-/+</code> (replace) line in a plan. Some arguments can only change by recreating the resource.</li><li>Turn on deletion protection for databases and storage that hold data.</li></ul></section><section class="doc-sec" id="auth"><h2><a class="anchor" href="#auth" aria-hidden="true">#</a>Authentication without secrets</h2>
+<p>Terraform uses the same identity as the cloud CLI on your machine, or a short-lived identity in your pipeline. None of these needs a long-lived key in your files.</p>
+<div class="codetabs" role="group" aria-label="Authentication"><div class="ct-bar" role="tablist"><button type="button" role="tab" data-cloud="aws">AWS</button><button type="button" role="tab" data-cloud="azure">Azure</button><button type="button" role="tab" data-cloud="gcp">Google Cloud</button></div><pre class="code" data-cloud="aws"># On your machine (IAM Identity Center / SSO)
+aws configure sso --profile dev
+aws sso login --profile dev
+export AWS_PROFILE=dev
+
+# In GitHub Actions: OIDC, no stored keys
+#   - uses: aws-actions/configure-aws-credentials@v4
+#     with:
+#       role-to-assume: arn:aws:iam::123456789012:role/terraform-deploy
+#       aws-region: ap-southeast-1</pre><pre class="code" data-cloud="azure"># On your machine
+az login
+az account set --subscription &lt;subscription-id&gt;
+export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+
+# In a pipeline: OIDC (workload identity federation)
+export ARM_USE_OIDC=true
+export ARM_CLIENT_ID=&lt;app-registration-client-id&gt;
+export ARM_TENANT_ID=&lt;tenant-id&gt;</pre><pre class="code" data-cloud="gcp"># On your machine (Application Default Credentials)
+gcloud auth application-default login
+gcloud config set project &lt;project-id&gt;
+
+# In GitHub Actions: Workload Identity Federation
+#   - uses: google-github-actions/auth@v2
+#     with:
+#       workload_identity_provider: projects/123/locations/global/workloadIdentityPools/github/providers/github
+#       service_account: terraform@&lt;project-id&gt;.iam.gserviceaccount.com</pre></div>
+<div class="callout"><b>Least privilege:</b> give the deployment identity only the roles the configuration needs, and use separate identities per environment.</div></section><section class="doc-sec" id="environments"><h2><a class="anchor" href="#environments" aria-hidden="true">#</a>Working with environments</h2>
+<p>Keep dev, test and prod isolated so a mistake in one can't reach the others.</p>
+<ul class="pts">
+<li><b>Same code, different values:</b> one configuration plus <code>dev.tfvars</code>, <code>prod.tfvars</code>, and a different backend <code>key</code> or <code>prefix</code> per environment.</li>
+<li><b>Separate accounts, subscriptions or projects:</b> the strongest boundary. The landing zone designers in each studio build exactly this.</li>
+<li><b>Workspaces</b> (<code>terraform workspace</code>) suit short-lived copies of the same environment more than dev versus prod.</li>
+</ul></section><section class="doc-sec" id="checklist"><h2><a class="anchor" href="#checklist" aria-hidden="true">#</a>Checklist before you apply</h2>
+<ul class="checklist">
+<li><code>terraform fmt -check</code> and <code>terraform validate</code> pass.</li>
+<li>The plan has no unexpected destroys or replacements.</li>
+<li>No secrets in <code>.tf</code> or <code>.tfvars</code> files; sensitive values come from environment variables or a secret manager.</li>
+<li>State is remote, encrypted and locked, and not committed.</li>
+<li>Provider versions are pinned and <code>.terraform.lock.hcl</code> is committed.</li>
+<li>Sizes, regions and costs are reviewed. Some services bill even when idle.</li>
+<li>You know how to roll back, and data stores have backups and deletion protection.</li>
+</ul></section>
+      <div class="next-card"><div><h3>Practise it</h3><p>Generate a real project and see each concept explained against your own code.</p></div><div class="cta-row"><a class="btn primary lg" href="../tutorials/">Start a tutorial</a><a class="btn lg" href="../#clouds">Open a studio</a></div></div>
+    </article>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand"><svg class="logo sm" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="9" fill="var(--plan)"/>
+        <path d="M9 12.5l7 4v8l-7-4z" fill="#fff" opacity=".55"/><path d="M17.5 17.5l7-4v8l-7 4z" fill="#fff"/><path d="M17.5 27l7-4v8l-7-4z" fill="#fff" opacity=".8"/><path d="M26 12.5l6-3.5v8l-6 3.5z" fill="#fff" opacity=".7"/>
+      </svg><div><b>Terraform Studio</b><p>Learn and generate Terraform for AWS, Azure and Google Cloud.</p></div></div>
+    <nav aria-label="Studios"><h4>Studios</h4><a href="../aws/">AWS Studio</a><a href="../azure/">Azure Studio</a><a href="../gcp/">GCP Studio</a></nav>
+    <nav aria-label="Learn"><h4>Learn</h4><a href="../guide/">Terraform guide</a><a href="../tutorials/">Tutorials</a><a href="../reference/">Resource reference</a></nav>
+    <nav aria-label="Explore"><h4>Explore</h4><a href="../#how">How it works</a><a href="../#features">Features</a><a href="../#faq">FAQ</a><a href="#feedback" data-feedback>Send feedback</a></nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>&copy; <span id="yr">2026</span> Ashu Saini | Created by Ashu Saini · Co-powered by Abhishek Chaurasia</span>
+    <span>Not affiliated with AWS, Microsoft, Google or HashiCorp. Terraform, AWS, Azure and Google Cloud are trademarks of their respective owners.</span>
+  </div>
+</footer>
+<script src="../assets/feedback-config.js"></script>
+<script src="../assets/feedback.js"></script>
+</body>
+</html>

@@ -4,6 +4,8 @@
    hashicorp/azurerm resource, checked against the provider schema.
    ========================================================================== */
 
+'use strict';
+
 const PROVIDER_NAME = 'hashicorp/azurerm';
 const REGISTRY_BASE = 'https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/';
 // Registry URLs are derived from the resource type, never typed by hand.

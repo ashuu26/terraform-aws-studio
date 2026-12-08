@@ -4,20 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Terraform Studio</title>
-<meta name="description" content="Build Terraform projects for AWS or Azure: pick services, configure them and download a working project.">
+<meta name="description" content="Build Terraform projects for AWS, Azure or Google Cloud: pick services, configure them and download a working project.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/landing.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/feedback.css">
 <script src="assets/theme.js"></script>
 <script src="assets/auth-config.js"></script>
 <script defer src="assets/auth.js"></script>
 <script defer src="assets/landing.js"></script>
+<script defer src="assets/pages.js"></script>
 <script defer src="assets/backdrop.js"></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="lg-aws" viewBox="0 0 48 32"><text x="24" y="17" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" letter-spacing="-.5" fill="#232F3E">aws</text><path d="M7 22.5c10 5.5 24 5.6 33.5-.4" fill="none" stroke="#FF9900" stroke-width="2.8" stroke-linecap="round"/><path d="M36.2 20.6l4.6 1.2-1.6 4.4" fill="none" stroke="#FF9900" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="lg-azure" viewBox="0 0 24 24"><path d="M9.3 2.5h5.2L8.7 20.8a1 1 0 0 1-.9.7H2.6a.6.6 0 0 1-.6-.8z" fill="#0F6CBD"/><path d="M15.6 6.6l6.3 14.1a.6.6 0 0 1-.5.8h-10l6.2-1.6-4.3-5.2z" fill="#3CCBF4"/><path d="M14.5 2.5l-5.8 18.3a1 1 0 0 1-.9.7h3.6l6.2-1.6-4.3-5.2 2.3-8.1z" fill="#0078D4" opacity=".55"/></symbol>
+  <symbol id="lg-gcp" viewBox="0 0 24 24"><g fill="none" stroke-width="2.7" stroke-linecap="round"><path d="M7.4 11.2a5.2 5.2 0 0 1 9.3-3.3" stroke="#EA4335"/><path d="M16.7 7.9a4.6 4.6 0 0 1 1.2 10.1H12.4" stroke="#4285F4"/><path d="M12.4 18H7" stroke="#34A853"/><path d="M7 18a3.4 3.4 0 0 1 .4-6.8" stroke="#FBBC04"/></g></symbol>
+</svg>
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header class="top">
@@ -27,30 +35,69 @@
         <rect x="1" y="1" width="38" height="38" rx="9" fill="var(--plan)"/>
         <path d="M9 12.5l7 4v8l-7-4z" fill="#fff" opacity=".55"/><path d="M17.5 17.5l7-4v8l-7 4z" fill="#fff"/><path d="M17.5 27l7-4v8l-7-4z" fill="#fff" opacity=".8"/><path d="M26 12.5l6-3.5v8l-6 3.5z" fill="#fff" opacity=".7"/>
       </svg>
-      <span><b>Terraform Studio</b><small>Infrastructure as Code for AWS and Azure</small></span>
+      <span><b>Terraform Studio</b><small>Infrastructure as Code for AWS, Azure and Google Cloud</small></span>
     </a>
+    <nav class="nav" id="siteNav" aria-label="Site"><a href="#features">Features</a><a href="#clouds">Studios</a><a href="guide/">Guide</a><a href="tutorials/">Tutorials</a><a href="reference/">Reference</a><a href="#faq">FAQ</a></nav>
+    <button class="btn ghost menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="btn ghost" id="themeBtn" type="button" title="Toggle dark or light mode" aria-label="Toggle dark or light mode"></button>
     <span data-user-slot></span>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <span class="eyebrow">Choose a cloud provider</span>
-    <h1 aria-label="Pick a cloud, then build it as code.">Pick a cloud, then <span class="rot" aria-hidden="true"><span class="on">build</span><span>plan</span><span>ship</span></span> it as code.</h1>
-    <p>Choose the services you need, configure them and get a Terraform project where every resource references the others. Hover a provider to preview what it generates.</p>
-    <div class="keys" aria-hidden="true">
-      <span><kbd>&larr;</kbd> <kbd>A</kbd> AWS</span>
-      <span><kbd>&rarr;</kbd> <kbd>Z</kbd> Azure</span>
-      <span><kbd>Enter</kbd> open studio</span>
+<main>
+  <!-- 1. Hero: what it is in one sentence, two ways in -->
+  <section class="wrap hero hero-split" aria-labelledby="heroH">
+    <div class="hero-copy">
+      <span class="eyebrow">terraform studio · aws · azure · google cloud</span>
+      <h1 id="heroH" aria-label="Pick a cloud, then build it as code.">Pick a cloud, then <span class="rot" aria-hidden="true"><span class="on">build</span><span>plan</span><span>ship</span></span> it as code.</h1>
+      <p class="lead">Choose the cloud services you need and get a complete Terraform project where every resource is already wired to the others. Every line is explained, the code is checked in your browser, and you download it ready for <code>terraform plan</code>.</p>
+      <div class="cta-row">
+        <a class="btn primary lg" href="#clouds">Choose a cloud <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn lg" href="#how">See how it works</a>
+      </div>
+      <ul class="trust" aria-label="Key facts">
+        <li>No cloud credentials needed</li><li>Nothing is deployed for you</li><li>Runs in your browser</li>
+      </ul>
+    </div>
+    <div class="hero-demo" aria-hidden="true">
+      <div class="term demo">
+        <div class="term-bar"><i></i><i></i><i></i><span>terraform-studio · you pick, it writes</span></div>
+<pre><span class="dim"># selected: VPC, subnets, NAT, security group, EC2, Aurora</span>
+<span class="p">$ </span><span class="cmd">unzip tf-learning-dev-terraform.zip &amp;&amp; ls</span>
+<span class="add">  providers.tf  locals.tf  variables.tf  data.tf</span>
+<span class="add">  vpc.tf  subnet.tf  route_table.tf  nat_gateway.tf</span>
+<span class="add">  security_group.tf  ec2.tf  db_subnet_group.tf</span>
+<span class="add">  aurora.tf  outputs.tf  terraform.tfvars.example</span>
+<span class="p">$ </span><span class="cmd">grep -E "subnet|security" aurora.tf</span>
+<span class="hi">  db_subnet_group_name   = aws_db_subnet_group.main.name</span>
+<span class="hi">  vpc_security_group_ids = [aws_security_group.main.id]</span>
+<span class="dim">  17 resources · 2 data sources · static checks passed</span>
+<span class="p">$ </span><span class="cmd">terraform init &amp;&amp; terraform plan</span></pre>
+      </div>
     </div>
   </section>
 
-  <section class="duel" aria-label="Cloud providers">
-    <!-- AWS -->
+  <!-- 2. Numbers band -->
+  <section class="wrap" aria-label="Studio at a glance">
+    <div class="band">
+      <div><b>3</b><span>cloud providers</span></div>
+      <div><b>175</b><span>services to pick from</span></div>
+      <div><b>340</b><span>Terraform resource types</span></div>
+      <div><b>29</b><span>example architectures</span></div>
+      <div><b>3</b><span>landing zone designers</span></div>
+    </div>
+  </section>
+
+
+  <!-- 4. Pick a cloud: the interactive cards -->
+  <section class="wrap sec" id="clouds" aria-labelledby="cloudsH">
+    <div class="sec-head"><h2 id="cloudsH">One workflow, three clouds.</h2>
+      <p>Point at a provider to preview what it generates. Keyboard: <kbd>A</kbd> AWS, <kbd>Z</kbd> Azure, <kbd>G</kbd> Google Cloud, arrow keys to move, <kbd>Enter</kbd> to open.</p></div>
+    <div class="duel trio" aria-label="Cloud providers">
+<!-- AWS -->
     <a class="side aws" href="aws/" aria-describedby="aws-desc">
       <div class="side-head">
-        <span class="side-mark" aria-hidden="true">AWS</span>
+        <span class="side-mark" aria-hidden="true"><svg class="lg" aria-hidden="true"><use href="#lg-aws"/></svg></span>
         <div>
           <h2>Amazon Web Services</h2>
           <p>hashicorp/aws</p>
@@ -90,15 +137,11 @@
       </div>
     </a>
 
-    <div class="switch-col">
-      <button class="switch" id="provSwitch" type="button" aria-label="Switch provider"><span class="knob" aria-hidden="true">&#8693;</span></button>
-      <small aria-hidden="true">SWITCH</small>
-    </div>
 
     <!-- Azure -->
     <a class="side azure" href="azure/" aria-describedby="azure-desc">
       <div class="side-head">
-        <span class="side-mark" aria-hidden="true">AZ</span>
+        <span class="side-mark" aria-hidden="true"><svg class="lg" aria-hidden="true"><use href="#lg-azure"/></svg></span>
         <div>
           <h2>Microsoft Azure</h2>
           <p>hashicorp/azurerm</p>
@@ -137,32 +180,144 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </div>
     </a>
+
+    <!-- Google Cloud -->
+    <a class="side gcp" href="gcp/" aria-describedby="gcp-desc">
+      <div class="side-head">
+        <span class="side-mark" aria-hidden="true"><svg class="lg" aria-hidden="true"><use href="#lg-gcp"/></svg></span>
+        <div>
+          <h2>Google Cloud</h2>
+          <p>hashicorp/google</p>
+        </div>
+        <span class="tags"><span class="badge live">Available</span></span>
+      </div>
+
+      <svg class="topo" viewBox="0 0 340 140" role="img" aria-label="Example Google Cloud architecture: internet to an external HTTPS load balancer to a managed instance group of two VMs to Cloud SQL, inside a VPC network">
+        <rect class="zone" x="88" y="8" width="246" height="124" rx="10"/>
+        <text class="zone-l" x="98" y="21">VPC &middot; custom mode &middot; Shared VPC</text>
+        <path class="edge" d="M69 70H91"/>
+        <path class="edge" d="M149 70C165 70 165 38 181 38"/>
+        <path class="edge" d="M149 70C165 70 165 102 181 102"/>
+        <path class="edge" d="M239 38C255 38 255 70 271 70"/>
+        <path class="edge" d="M239 102C255 102 255 70 271 70"/>
+        <circle class="pkt" r="3.2"><animateMotion dur="2.6s" repeatCount="indefinite" path="M40 70H149C165 70 165 38 181 38H239C255 38 255 70 271 70H300"/></circle>
+        <circle class="pkt" r="3.2"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M40 70H149C165 70 165 102 181 102H239C255 102 255 70 271 70H300"/></circle>
+        <g class="node ext"><rect x="11" y="58" width="58" height="24" rx="6"/><text x="40" y="70">Internet</text></g>
+        <g class="node net"><rect x="91" y="58" width="58" height="24" rx="6"/><text x="120" y="70">HTTPS LB</text></g>
+        <g class="node cmp"><rect x="181" y="26" width="58" height="24" rx="6"/><text x="210" y="38">MIG VM</text></g>
+        <g class="node cmp"><rect x="181" y="90" width="58" height="24" rx="6"/><text x="210" y="102">MIG VM</text></g>
+        <g class="node db"><rect x="271" y="58" width="58" height="24" rx="6"/><text x="300" y="70">Cloud SQL</text></g>
+      </svg>
+
+      <div class="term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><span>~/gcp-project</span></div>
+        <pre></pre>
+      </div>
+
+      <p id="gcp-desc" class="hint">Terraform GCP Studio builds with the hashicorp/google provider: 57 services from projects, folders and VPCs to GKE, Cloud Run, Cloud SQL, Backup and DR, Cloud Monitoring and an Enterprise or Standard landing zone.</p>
+      <ul class="chips" aria-label="Google Cloud highlights">
+        <li>VPC &amp; Cloud NAT</li><li>Compute Engine &middot; GKE</li><li>Cloud SQL &middot; Spanner</li><li>Cloud Storage &middot; Cloud Run</li><li>Backup &middot; Monitoring</li><li class="lz" title="Google Cloud enterprise foundations blueprint: folders, organization policies, Shared VPC and central logging">GCP Foundations Landing Zone</li>
+      </ul>
+      <div class="side-cta">
+        <span>Open GCP Studio</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+    </a>
+    </div>
   </section>
 
-  <section aria-label="How it works">
-    <div class="flow">
-      <div class="step"><h3>Choose a cloud</h3><p>Start with AWS or Azure. Both use the same workflow.</p></div>
-      <div class="step"><h3>Pick services</h3><p>Dependencies are suggested as you go, so the VPC, subnets and security groups line up.</p></div>
-      <div class="step"><h3>Configure and learn</h3><p>Every block is explained, with links to the Terraform Registry docs.</p></div>
-      <div class="step"><h3>Download</h3><p>Get a ZIP that is ready for <code>terraform init</code> and <code>plan</code>.</p></div>
+  <!-- 5. How it works -->
+  <section class="wrap sec" id="how" aria-labelledby="howH">
+    <div class="sec-head"><h2 id="howH">From idea to <code>terraform plan</code> in five steps.</h2></div>
+    <ol class="steps"><li class="step"><h3>Choose a cloud</h3><p>AWS, Azure or Google Cloud. All three studios work the same way.</p></li><li class="step"><h3>Pick services</h3><p>Use the catalog, start from an example architecture, or apply a landing zone template.</p></li><li class="step"><h3>Configure</h3><p>Settings in each panel become documented variables with defaults and validation.</p></li><li class="step"><h3>Review and learn</h3><p>Read and edit the generated files, look at the diagram and fix anything the checks flag.</p></li><li class="step"><h3>Download and run</h3><p>Get a ZIP and run <code>terraform init</code>, <code>validate</code> and <code>plan</code> in your own environment.</p></li></ol>
+  </section>
+
+  <!-- 6. Features -->
+  <section class="wrap sec" id="features" aria-labelledby="featH">
+    <div class="sec-head"><h2 id="featH">More than a code generator. A place to learn.</h2></div>
+    <div class="feat-grid"><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><h3>Code that is wired together</h3><p>Resources reference each other, for example <code>subnet_id = aws_subnet.private["a"].id</code>. You don’t copy IDs between files. A dependency you leave out becomes an input variable.</p></article><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 8l3.5 7.5M16.5 8L13 15.5"/></svg><h3>Dependency suggestions</h3><p>Pick a database and the studio suggests the network, subnets and keys it needs. Nothing is added until you confirm.</p></article><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7M8 11h5"/></svg><h3>Learn every block</h3><p>Each resource opens a Learn panel. It covers what the resource does, the arguments you set, the attributes it returns and how state tracks it, and links to the exact Registry page.</p></article><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg><h3>Live architecture diagram</h3><p>A layered diagram of your selection, with traffic flow or Terraform dependencies. Click a box to configure it.</p></article><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Checks before you download</h3><p>Static checks for brackets, unresolved references, unused variables, naming, credential leaks and design mistakes such as overlapping subnets. They run in the browser, not with Terraform.</p></article><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg><h3>Landing zone designer</h3><p>Enterprise and standard templates for organizations, accounts or projects, policies, identity, networking and central logging. Every part stays editable afterwards.</p></article><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><h3>Registry module mapping</h3><p>See which official or verified Terraform modules cover each service, with version, required inputs and a starter <code>module</code> block.</p></article><article class="feat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg><h3>CLI and authentication guide</h3><p>The init → validate → plan → apply workflow, the commands to run, and how to authenticate safely without keys: OIDC, managed identity or Workload Identity Federation.</p></article></div>
+  </section>
+
+  <!-- 7. What you get + landing zones -->
+  <section class="wrap sec split" aria-labelledby="getH">
+    <div>
+      <div class="sec-head left"><h2 id="getH">A project you can read, commit and run.</h2>
+        <p>A conventional Terraform layout: one file per service, documented variables, outputs, an example <code>tfvars</code>, a <code>.gitignore</code> and a README with the exact commands to run.</p></div>
+      <ul class="ticks">
+        <li>Consistent naming and tags or labels on every resource</li>
+        <li>Sensitive inputs declared as variables, never written as values</li>
+        <li>Flat files or category-prefixed layout, your choice</li>
+        <li>Remote state backend included as a commented example</li>
+      </ul>
     </div>
-    <!-- Per-provider counts: data-aws / data-azure hold the values for each studio. landing.js
-         switches them with the active provider; the text below is the no-JavaScript fallback. -->
-    <div class="stats-wrap" data-provider="aws">
-      <p class="stats-for" id="statsFor">Showing <b data-aws="AWS" data-azure="Azure">AWS</b> studio counts. Point at a provider or press <kbd>A</kbd> / <kbd>Z</kbd> to switch.</p>
-      <div class="stats" aria-labelledby="statsFor">
-        <div class="stat"><b data-aws="55" data-azure="63">55</b><span data-aws="AWS services" data-azure="Azure services">AWS services</span></div>
-        <div class="stat"><b data-aws="100" data-azure="133">100</b><span data-aws="hashicorp/aws resource types" data-azure="hashicorp/azurerm resource types">hashicorp/aws resource types</span></div>
-        <div class="stat"><b data-aws="9" data-azure="10">9</b><span>Guided presets</span></div>
-        <div class="stat"><b data-aws="7" data-azure="7">7</b><span>Service categories</span></div>
+<pre class="tree" aria-label="Example of a downloaded project"><b>terraform-gcp-project/</b>
+├── providers.tf        <i># versions, provider, no credentials</i>
+├── locals.tf           <i># naming prefix, labels, project IDs</i>
+├── variables.tf        <i># every input, typed and validated</i>
+├── data.tf             <i># zones, project number, agents</i>
+├── vpc.tf · subnets.tf · cloud_nat.tf
+├── gke.tf · cloudsql_postgres.tf · kms.tf
+├── outputs.tf
+├── terraform.tfvars.example
+├── .gitignore
+└── README.md           <i># how to deploy, generator notes</i></pre>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="lzH">
+    <div class="sec-head"><h2 id="lzH">Start from a governed foundation.</h2>
+      <p>Each studio has a landing zone designer that follows its cloud’s own framework. Templates list every service before adding it, and every part stays an ordinary, editable service.</p></div>
+    <div class="lz-grid">
+      <article class="lz-card aws"><h3><span class="lg-chip"><svg class="lg" aria-hidden="true"><use href="#lg-aws"/></svg></span>AWS</h3><p class="fw">Well-Architected · Organizations · Control Tower</p><ul><li>Enterprise and Non-Enterprise templates</li><li>OUs, accounts and placement</li><li>Service control policies</li><li>Control Tower controls (Enterprise)</li></ul></article>
+      <article class="lz-card azure"><h3><span class="lg-chip"><svg class="lg" aria-hidden="true"><use href="#lg-azure"/></svg></span>Azure</h3><p class="fw">Cloud Adoption Framework</p><ul><li>Enterprise and Standard templates</li><li>Management groups and subscriptions</li><li>Azure Policy, RBAC and locks</li><li>Hub-and-spoke with Azure Firewall</li></ul></article>
+      <article class="lz-card gcp"><h3><span class="lg-chip"><svg class="lg" aria-hidden="true"><use href="#lg-gcp"/></svg></span>Google Cloud</h3><p class="fw">Enterprise foundations blueprint</p><ul><li>Enterprise and Standard templates</li><li>Folders and projects</li><li>Organization policies, IAM and tags</li><li>Shared VPC and central logging</li></ul></article>
+    </div>
+  </section>
+
+  <!-- 8. Who it is for -->
+  <section class="wrap sec" aria-labelledby="whoH">
+    <div class="sec-head"><h2 id="whoH">Built for people learning and building cloud infrastructure.</h2></div>
+    <div class="who-grid">
+      <article class="who"><h3>Learning Terraform</h3><p>See real, complete projects instead of isolated snippets, and learn resources, arguments, references, variables and state from your own code.</p></article>
+      <article class="who"><h3>Cloud and platform engineers</h3><p>Start a new environment or proof of concept in minutes with secure defaults, then refine the code in your repository.</p></article>
+      <article class="who"><h3>Teams and instructors</h3><p>Compare how the same architecture looks on AWS, Azure and Google Cloud, and use the generated projects as a shared starting point for reviews and workshops.</p></article>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <section class="wrap sec" id="faq" aria-labelledby="faqH">
+    <div class="sec-head"><h2 id="faqH">Questions, answered honestly.</h2></div>
+    <div class="faq"><details><summary>Does the studio create anything in my cloud account?</summary><p>No. It runs entirely in your browser and never connects to AWS, Azure or Google Cloud. Nothing exists until you run <code>terraform apply</code> yourself.</p></details><details><summary>Do I need to enter cloud credentials?</summary><p>No. The generated <code>providers.tf</code> contains no credentials either. Terraform picks up your identity from the CLI login or from your pipeline’s OIDC or Workload Identity setup.</p></details><details><summary>Is the generated code production-ready?</summary><p>Treat it as a well-structured starting point. It follows secure defaults and passes the studio’s static checks. Before you apply it, run <code>terraform validate</code> and <code>plan</code>, and review sizes, regions and costs.</p></details><details><summary>Where is my work stored?</summary><p>Your selections and edits are kept in your browser’s local storage. Sign-in (Google or GitHub) only decides who can open the studios.</p></details><details><summary>Which provider versions are targeted?</summary><p><code>hashicorp/aws</code> 6.x, <code>hashicorp/azurerm</code> 5.x and <code>hashicorp/google</code> 8.x. Each studio’s header lets you choose the version constraint written to <code>providers.tf</code>.</p></details><details><summary>What if I already have a VPC or network?</summary><p>Leave that service unselected. The generated code then asks for its ID through a variable instead of creating it.</p></details></div>
+  </section>
+
+  <!-- 10. Closing call to action -->
+  <section class="wrap sec">
+    <div class="cta-band">
+      <div><h2>Ready to see your architecture as code?</h2><p>Pick a cloud and generate your first project. It takes about a minute.</p></div>
+      <div class="cta-row">
+        <a class="btn lg brand aws" href="aws/"><span class="lg-chip"><svg class="lg" aria-hidden="true"><use href="#lg-aws"/></svg></span>Open AWS Studio</a>
+        <a class="btn lg brand azure" href="azure/"><span class="lg-chip"><svg class="lg" aria-hidden="true"><use href="#lg-azure"/></svg></span>Open Azure Studio</a>
+        <a class="btn lg brand gcp" href="gcp/"><span class="lg-chip"><svg class="lg" aria-hidden="true"><use href="#lg-gcp"/></svg></span>Open GCP Studio</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-foot">
-  <span>&copy; <span id="yr">2026</span> Ashu Saini | Created by Ashu Saini · Co-powered by Abhishek Chaurasia</span>
-  <span>Not affiliated with AWS, Microsoft or HashiCorp. Terraform, AWS and Azure are trademarks of their respective owners.</span>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand"><svg class="logo sm" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="9" fill="var(--plan)"/>
+        <path d="M9 12.5l7 4v8l-7-4z" fill="#fff" opacity=".55"/><path d="M17.5 17.5l7-4v8l-7 4z" fill="#fff"/><path d="M17.5 27l7-4v8l-7-4z" fill="#fff" opacity=".8"/><path d="M26 12.5l6-3.5v8l-6 3.5z" fill="#fff" opacity=".7"/>
+      </svg><div><b>Terraform Studio</b><p>Learn and generate Terraform for AWS, Azure and Google Cloud.</p></div></div>
+    <nav aria-label="Studios"><h4>Studios</h4><a href="aws/">AWS Studio</a><a href="azure/">Azure Studio</a><a href="gcp/">GCP Studio</a></nav>
+    <nav aria-label="Learn"><h4>Learn</h4><a href="guide/">Terraform guide</a><a href="tutorials/">Tutorials</a><a href="reference/">Resource reference</a></nav>
+    <nav aria-label="Explore"><h4>Explore</h4><a href="#how">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="#feedback" data-feedback>Send feedback</a></nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>&copy; <span id="yr">2026</span> Ashu Saini | Created by Ashu Saini · Co-powered by Abhishek Chaurasia</span>
+    <span>Not affiliated with AWS, Microsoft, Google or HashiCorp. Terraform, AWS, Azure and Google Cloud are trademarks of their respective owners.</span>
+  </div>
 </footer>
+<script src="assets/feedback-config.js"></script>
+<script src="assets/feedback.js"></script>
 </body>
 </html>

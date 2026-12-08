@@ -3,7 +3,8 @@
 // and asserts behaviour of the landing zone, networking, database, backup and monitoring generators.
 // Exits non-zero on any failure. terraform validate is run separately (see README).
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const FILES = ['core.js', 'gen_landingzone.js', 'gen_networking.js', 'gen_compute.js', 'gen_storage.js', 'gen_database.js', 'gen_backup.js', 'gen_monitoring.js', 'engine.js', 'learn.js', 'presets.js'];
+// Generator sources in load order, shared with build.py.
+const FILES = require('./manifest.json').generator;
 const src = FILES.map(f => fs.readFileSync(path.join(__dirname, f), 'utf8').replace(/^if \(typeof module[^\n]*\n?/m, '')).join('\n');
 const ctx = { console }; vm.createContext(ctx);
 vm.runInContext(src + '\nthis.API={SERVICES,SVC,PRESETS,LZ_TEMPLATES,generateProject,validateProject,DEFAULT_GLOBAL,highlightHCL,depsOf,RES_INFO,RES_GUIDE,MODULES,LZ_TOPICS,docUrl,subnetPlan,cidrOverlap,cidrWithin};', ctx);

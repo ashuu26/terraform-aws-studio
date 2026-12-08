@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="optional">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tutorials · Terraform Studio</title>
+<meta name="description" content="Step-by-step tutorials that build real Terraform projects for AWS, Azure and Google Cloud with Terraform Studio.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/landing.css">
+<link rel="stylesheet" href="../assets/pages.css">
+<link rel="stylesheet" href="../assets/feedback.css">
+<script src="../assets/theme.js"></script>
+<script src="../assets/auth-config.js"></script>
+<script defer src="../assets/auth.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/backdrop.js"></script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="9" fill="var(--plan)"/>
+        <path d="M9 12.5l7 4v8l-7-4z" fill="#fff" opacity=".55"/><path d="M17.5 17.5l7-4v8l-7 4z" fill="#fff"/><path d="M17.5 27l7-4v8l-7-4z" fill="#fff" opacity=".8"/><path d="M26 12.5l6-3.5v8l-6 3.5z" fill="#fff" opacity=".7"/>
+      </svg>
+      <span><b>Terraform Studio</b><small>Infrastructure as Code for AWS, Azure and Google Cloud</small></span>
+    </a>
+    <nav class="nav" id="siteNav" aria-label="Site"><a href="../#features">Features</a><a href="../#clouds">Studios</a><a href="../guide/">Guide</a><a href="../tutorials/" aria-current="page">Tutorials</a><a href="../reference/">Reference</a><a href="../#faq">FAQ</a></nav>
+    <button class="btn ghost menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="btn ghost" id="themeBtn" type="button" title="Toggle dark or light mode" aria-label="Toggle dark or light mode"></button>
+    <span data-user-slot></span>
+  </div>
+</header>
+
+<main>
+  <section class="wrap page-hero">
+    <span class="kicker">tutorials</span>
+    <h1>Learn by building real projects.</h1>
+    <p class="lead">Each tutorial starts from a studio example, explains what was generated and why, and ends with a plan you can run. Nothing is created in your account unless you run <code>terraform apply</code> yourself.</p>
+  </section>
+
+  <section class="wrap" id="all" aria-label="All tutorials">
+    <div class="filter-bar" role="group" aria-label="Filter tutorials">
+      <div class="seg" data-filter="cloud"><button type="button" data-v="" aria-pressed="true">All</button><button type="button" data-v="aws" aria-pressed="false">AWS</button><button type="button" data-v="azure" aria-pressed="false">Azure</button><button type="button" data-v="gcp" aria-pressed="false">Google Cloud</button></div>
+      <div class="seg" data-filter="level"><button type="button" data-v="" aria-pressed="true">Any level</button><button type="button" data-v="Beginner" aria-pressed="false">Beginner</button><button type="button" data-v="Intermediate" aria-pressed="false">Intermediate</button><button type="button" data-v="Advanced" aria-pressed="false">Advanced</button></div>
+    </div>
+    <div class="tut-grid"><a class="tut-card" href="#aws-first" data-cloud="aws" data-level="Beginner">
+  <div class="tc-top"><span class="pill cloud-aws">AWS</span><span class="pill lvl">Beginner</span><span class="mins">≈ 20 min</span></div>
+  <h3>Your first web server in a VPC</h3><p>Generate a VPC with public and private subnets, a NAT gateway, a security group and an EC2 instance, then read how the pieces reference each other.</p></a><a class="tut-card" href="#azure-first" data-cloud="azure" data-level="Beginner">
+  <div class="tc-top"><span class="pill cloud-azure">Azure</span><span class="pill lvl">Beginner</span><span class="mins">≈ 20 min</span></div>
+  <h3>A Linux VM in a virtual network</h3><p>Build a resource group, VNet, subnets, NSG, Bastion and a Linux VM with a managed identity and VM Insights, without a public IP on the VM.</p></a><a class="tut-card" href="#gcp-first" data-cloud="gcp" data-level="Beginner">
+  <div class="tc-top"><span class="pill cloud-gcp">Google Cloud</span><span class="pill lvl">Beginner</span><span class="mins">≈ 20 min</span></div>
+  <h3>A private VM on Google Cloud</h3><p>Enable the right APIs, then create a custom VPC, a subnet, firewall rules for IAP SSH, Cloud NAT, a dedicated service account and a VM without an external IP.</p></a><a class="tut-card" href="#serverless" data-cloud="gcp" data-level="Intermediate">
+  <div class="tc-top"><span class="pill cloud-gcp">Google Cloud</span><span class="pill lvl">Intermediate</span><span class="mins">≈ 30 min</span></div>
+  <h3>Serverless app: Cloud Run, Cloud SQL and Pub/Sub</h3><p>Wire a Cloud Run service to a private Cloud SQL for PostgreSQL instance through private services access, with Pub/Sub, Secret Manager, Artifact Registry and alerting.</p></a><a class="tut-card" href="#three-tier" data-cloud="aws" data-level="Intermediate">
+  <div class="tc-top"><span class="pill cloud-aws">AWS</span><span class="pill lvl">Intermediate</span><span class="mins">≈ 35 min</span></div>
+  <h3>Three-tier web app on AWS</h3><p>An Application Load Balancer in front of an Auto Scaling group, with RDS PostgreSQL in private subnets encrypted by a KMS key.</p></a><a class="tut-card" href="#landing-zone" data-cloud="all" data-level="Advanced">
+  <div class="tc-top"><span class="pill cloud-all">Any cloud</span><span class="pill lvl">Advanced</span><span class="mins">≈ 40 min</span></div>
+  <h3>Design a landing zone</h3><p>Use the Landing Zone designer in any studio to generate an organization-level foundation: hierarchy, guardrail policies, identity, networking and central logging.</p></a><a class="tut-card" href="#read-code" data-cloud="all" data-level="Beginner">
+  <div class="tc-top"><span class="pill cloud-all">Any cloud</span><span class="pill lvl">Beginner</span><span class="mins">≈ 15 min</span></div>
+  <h3>Read and understand generated code</h3><p>A tour of the tools inside every studio that turn generated files into lessons.</p></a></div>
+  </section>
+  <section class="wrap tuts"><article class="tut" id="aws-first">
+  <header class="tut-head"><div class="tc-top"><span class="pill cloud-aws">AWS</span><span class="pill lvl">Beginner</span><span class="mins">≈ 20 min</span></div>
+    <h2>Your first web server in a VPC</h2><p>Generate a VPC with public and private subnets, a NAT gateway, a security group and an EC2 instance, then read how the pieces reference each other.</p></header>
+  <div class="tut-body">
+    <aside class="tut-side"><h4>What you build</h4><ul><li>VPC, subnets and route tables</li><li>Internet gateway and NAT gateway</li><li>Security group</li><li>EC2 instance</li></ul><a class="btn primary" href="../aws/">Open AWS Studio</a></aside>
+    <div><ol class="tut-steps"><li><h4>Open the AWS Studio</h4><div>Go to the <a href="../aws/">AWS Studio</a> and sign in.</div></li><li><h4>Load the example</h4><div>On the <b>Services</b> tab, under <b>Start from an example</b>, choose <b>Guided example: web server in a VPC</b>. Seven services are selected.</div></li><li><h4>Look at the diagram</h4><div>Open the <b>Architecture</b> tab. Traffic flows from the internet through the internet gateway to the public subnet. The instance reaches the internet through the NAT gateway.</div></li><li><h4>Generate</h4><div>Select <b>Generate Terraform</b>. The <b>Terraform files</b> tab lists <code>vpc.tf</code>, <code>subnet.tf</code>, <code>route_table.tf</code>, <code>internet_gateway.tf</code>, <code>nat_gateway.tf</code>, <code>security_group.tf</code>, <code>ec2.tf</code> and the shared files.</div></li><li><h4>Follow a reference</h4><div>Open <code>subnet.tf</code> and find <code>vpc_id = aws_vpc.main.id</code>. In the file panel, select <b>Learn</b> next to the block to see the arguments you set, the attributes AWS returns and how state tracks it.</div></li><li><h4>Run the checks</h4><div>Select <b>Static checks</b> in the summary panel and read each category. They should all pass.</div></li><li><h4>Download and plan</h4><div>Select <b>Download ZIP</b>, unzip it and run:<pre class="code">aws sso login --profile dev
+export AWS_PROFILE=dev
+cp terraform.tfvars.example terraform.tfvars
+terraform init
+terraform validate
+terraform plan -out=tfplan</pre></div></li></ol>
+      <div class="callout ok"><b>Checkpoint:</b> The plan lists the VPC, subnets, route tables, gateways, security group and instance, and shows nothing to change or destroy.</div>
+      <div class="callout warn"><b>Clean up:</b> A NAT gateway is billed by the hour. If you applied, run <code>terraform destroy</code> when you finish.</div>
+      <a class="back-top" href="#all">↑ All tutorials</a></div>
+  </div>
+</article><article class="tut" id="azure-first">
+  <header class="tut-head"><div class="tc-top"><span class="pill cloud-azure">Azure</span><span class="pill lvl">Beginner</span><span class="mins">≈ 20 min</span></div>
+    <h2>A Linux VM in a virtual network</h2><p>Build a resource group, VNet, subnets, NSG, Bastion and a Linux VM with a managed identity and VM Insights, without a public IP on the VM.</p></header>
+  <div class="tut-body">
+    <aside class="tut-side"><h4>What you build</h4><ul><li>Resource group and VNet</li><li>Subnets and NSG</li><li>Azure Bastion</li><li>Linux VM with managed identity</li><li>Log Analytics and VM Insights</li></ul><a class="btn primary" href="../azure/">Open Azure Studio</a></aside>
+    <div><ol class="tut-steps"><li><h4>Open the Azure Studio</h4><div>Go to the <a href="../azure/">Azure Studio</a>.</div></li><li><h4>Load the example</h4><div>Under <b>Start from an example</b>, choose <b>Guided example: Linux VM in a VNet</b>.</div></li><li><h4>Check the region and names</h4><div>In the <b>Project summary</b> panel, set the project name, environment and region. Every resource name follows <code>&lt;abbreviation&gt;-&lt;project&gt;-&lt;environment&gt;</code>.</div></li><li><h4>Generate and explore</h4><div>Select <b>Generate Terraform</b>. In <code>vm.tf</code>, see how the network interface references <code>azurerm_subnet.this["app"].id</code>, and how the VM uses SSH keys rather than passwords.</div></li><li><h4>See why there is no public IP</h4><div>Open <code>bastion.tf</code>. Administration goes through Azure Bastion, so the VM stays private.</div></li><li><h4>Download and plan</h4><div>Select <b>Download ZIP</b>, then run:<pre class="code">az login
+az account set --subscription &lt;subscription-id&gt;
+export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+cp terraform.tfvars.example terraform.tfvars
+terraform init
+terraform validate
+terraform plan -out=tfplan</pre></div></li></ol>
+      <div class="callout ok"><b>Checkpoint:</b> The plan creates the resource group and everything inside it, with no public IP on the VM.</div>
+      <div class="callout warn"><b>Clean up:</b> Bastion is billed by the hour. Run <code>terraform destroy</code> when you are done.</div>
+      <a class="back-top" href="#all">↑ All tutorials</a></div>
+  </div>
+</article><article class="tut" id="gcp-first">
+  <header class="tut-head"><div class="tc-top"><span class="pill cloud-gcp">Google Cloud</span><span class="pill lvl">Beginner</span><span class="mins">≈ 20 min</span></div>
+    <h2>A private VM on Google Cloud</h2><p>Enable the right APIs, then create a custom VPC, a subnet, firewall rules for IAP SSH, Cloud NAT, a dedicated service account and a VM without an external IP.</p></header>
+  <div class="tut-body">
+    <aside class="tut-side"><h4>What you build</h4><ul><li>Project API enablement</li><li>Custom-mode VPC and subnet</li><li>Firewall rules and Cloud NAT</li><li>Service account</li><li>Compute Engine VM</li></ul><a class="btn primary" href="../gcp/">Open Google Cloud Studio</a></aside>
+    <div><ol class="tut-steps"><li><h4>Open the GCP Studio</h4><div>Go to the <a href="../gcp/">GCP Studio</a>.</div></li><li><h4>Load the example</h4><div>Under <b>Start from an example</b>, choose <b>Guided example: VM in a private VPC</b>.</div></li><li><h4>Generate</h4><div>Select <b>Generate Terraform</b>. Open <code>project_services.tf</code>: each API the selected services need is enabled, and every resource waits for its API.</div></li><li><h4>Notice the explicit project</h4><div>Every resource sets <code>project = local.project_id</code>, so nothing depends on the provider default. In <code>firewall.tf</code>, SSH is allowed only from the Identity-Aware Proxy range.</div></li><li><h4>Download and plan</h4><div>Select <b>Download ZIP</b>, set <code>project_id</code> in <code>terraform.tfvars</code>, then run:<pre class="code">gcloud auth application-default login
+gcloud config set project &lt;project-id&gt;
+cp terraform.tfvars.example terraform.tfvars   # set project_id
+terraform init
+terraform validate
+terraform plan -out=tfplan</pre></div></li><li><h4>Connect without a public IP</h4><div>After an apply, connect with <code>gcloud compute ssh &lt;vm-name&gt; --tunnel-through-iap</code>.</div></li></ol>
+      <div class="callout ok"><b>Checkpoint:</b> The plan enables the APIs and creates the network, firewall rules, router and NAT, service account and VM.</div>
+      <div class="callout warn"><b>Clean up:</b> Run <code>terraform destroy</code>. Project APIs stay enabled unless you remove them.</div>
+      <a class="back-top" href="#all">↑ All tutorials</a></div>
+  </div>
+</article><article class="tut" id="serverless">
+  <header class="tut-head"><div class="tc-top"><span class="pill cloud-gcp">Google Cloud</span><span class="pill lvl">Intermediate</span><span class="mins">≈ 30 min</span></div>
+    <h2>Serverless app: Cloud Run, Cloud SQL and Pub/Sub</h2><p>Wire a Cloud Run service to a private Cloud SQL for PostgreSQL instance through private services access, with Pub/Sub, Secret Manager, Artifact Registry and alerting.</p></header>
+  <div class="tut-body">
+    <aside class="tut-side"><h4>What you build</h4><ul><li>Private services access for Cloud SQL</li><li>Artifact Registry and Cloud Run</li><li>Cloud SQL with IAM database authentication</li><li>Pub/Sub, Secret Manager and alert policies</li></ul><a class="btn primary" href="../gcp/">Open Google Cloud Studio</a></aside>
+    <div><ol class="tut-steps"><li><h4>Load the preset</h4><div>In the <a href="../gcp/">GCP Studio</a>, choose <b>Serverless: Cloud Run, Cloud SQL and Pub/Sub</b>.</div></li><li><h4>Configure Cloud SQL</h4><div>Select the gear on <b>Cloud SQL for PostgreSQL</b>. Try the <b>Edition</b> option. With Enterprise Plus, the machine tier switches to a matching <code>db-perf-optimized</code> tier, and a note explains why.</div></li><li><h4>Read the connections</h4><div>In <code>cloud_run.tf</code>, find the service account and the Cloud SQL connection. In <code>secret_manager.tf</code>, that service account is granted access to the secret, and in <code>cloudsql_postgres.tf</code> IAM database authentication replaces passwords.</div></li><li><h4>Review checks and notes</h4><div>Open <b>Static checks</b> and the generator notes in the README. They describe the assumptions made for you.</div></li><li><h4>Download and plan</h4><div>Download the ZIP and run the plan as in the first GCP tutorial.</div></li></ol>
+      <div class="callout ok"><b>Checkpoint:</b> The plan has the private connection, the Cloud SQL instance, the Cloud Run service and its IAM bindings.</div>
+      <div class="callout warn"><b>Clean up:</b> Cloud SQL bills while it runs, and deletion protection is on. Set <code>deletion_protection = false</code> in <code>terraform.tfvars</code>, apply, then destroy.</div>
+      <a class="back-top" href="#all">↑ All tutorials</a></div>
+  </div>
+</article><article class="tut" id="three-tier">
+  <header class="tut-head"><div class="tc-top"><span class="pill cloud-aws">AWS</span><span class="pill lvl">Intermediate</span><span class="mins">≈ 35 min</span></div>
+    <h2>Three-tier web app on AWS</h2><p>An Application Load Balancer in front of an Auto Scaling group, with RDS PostgreSQL in private subnets encrypted by a KMS key.</p></header>
+  <div class="tut-body">
+    <aside class="tut-side"><h4>What you build</h4><ul><li>ALB, target group and listener</li><li>Launch template and Auto Scaling group</li><li>RDS PostgreSQL with a DB subnet group</li><li>KMS key and IAM role</li></ul><a class="btn primary" href="../aws/">Open AWS Studio</a></aside>
+    <div><ol class="tut-steps"><li><h4>Load the preset</h4><div>In the <a href="../aws/">AWS Studio</a>, choose <b>Three-tier web app</b>.</div></li><li><h4>Switch the diagram mode</h4><div>In <b>Architecture</b>, change between <b>Traffic flow</b> and <b>Terraform dependencies</b> to see the same design two ways.</div></li><li><h4>Follow the dependency chain</h4><div>Start in <code>lb_listener.tf</code>, go to the target group, then to the Auto Scaling group that registers instances in it.</div></li><li><h4>Compare with modules</h4><div>Open the <b>Modules</b> tab to see which Registry modules could replace these resources, and their required inputs.</div></li><li><h4>Download and plan</h4><div>Download the ZIP and run the AWS commands from the first tutorial.</div></li></ol>
+      <div class="callout ok"><b>Checkpoint:</b> The plan shows the load balancer, the scaling group, the database and the key, with the database only in private subnets.</div>
+      <div class="callout warn"><b>Clean up:</b> RDS and the NAT gateway bill hourly. Destroy when finished.</div>
+      <a class="back-top" href="#all">↑ All tutorials</a></div>
+  </div>
+</article><article class="tut" id="landing-zone">
+  <header class="tut-head"><div class="tc-top"><span class="pill cloud-all">Any cloud</span><span class="pill lvl">Advanced</span><span class="mins">≈ 40 min</span></div>
+    <h2>Design a landing zone</h2><p>Use the Landing Zone designer in any studio to generate an organization-level foundation: hierarchy, guardrail policies, identity, networking and central logging.</p></header>
+  <div class="tut-body">
+    <aside class="tut-side"><h4>What you build</h4><ul><li>AWS: Organizations, OUs, accounts, SCPs and optionally Control Tower</li><li>Azure: management groups, subscriptions, Azure Policy and RBAC</li><li>Google Cloud: folders, projects, organization policies, Shared VPC and log sinks</li></ul><a class="btn primary" href="../#clouds">Choose a studio</a></aside>
+    <div><ol class="tut-steps"><li><h4>Open the Landing Zone tab</h4><div>In any studio, open <b>Landing Zone</b>. AWS uses a step-by-step wizard. Azure and Google Cloud show a template picker with a live hierarchy diagram.</div></li><li><h4>Choose a template</h4><div>Pick <b>Enterprise</b> for a multi-account, multi-subscription or Shared VPC design, or the lighter template for a single team. The template lists every service it adds before changing anything.</div></li><li><h4>Review the governance checklist</h4><div>Each area, such as policies, identity, networking, logging and cost, shows whether it is covered. Add or configure any missing part from the checklist.</div></li><li><h4>Learn the model</h4><div>Select a topic chip to open the matching landing zone lesson in <b>Learn Terraform</b>. It explains each concept and the resources that implement it.</div></li><li><h4>Generate and review</h4><div>Select <b>Add to selection and generate</b>, or <b>Generate Terraform</b> in the AWS wizard, then read the organization-level files.</div></li></ol>
+      <div class="callout ok"><b>Checkpoint:</b> You can explain where each policy is assigned and which identities and projects or accounts inherit it.</div>
+      <div class="callout warn"><b>Clean up:</b> Organization-level changes affect every account below them. Apply only in a sandbox organization, or with your platform team.</div>
+      <a class="back-top" href="#all">↑ All tutorials</a></div>
+  </div>
+</article><article class="tut" id="read-code">
+  <header class="tut-head"><div class="tc-top"><span class="pill cloud-all">Any cloud</span><span class="pill lvl">Beginner</span><span class="mins">≈ 15 min</span></div>
+    <h2>Read and understand generated code</h2><p>A tour of the tools inside every studio that turn generated files into lessons.</p></header>
+  <div class="tut-body">
+    <aside class="tut-side"><h4>What you build</h4><ul><li>File editor with search and highlighting</li><li>Learn panels for every block</li><li>Static checks</li><li>CLI & auth tab</li></ul><a class="btn primary" href="../#clouds">Choose a studio</a></aside>
+    <div><ol class="tut-steps"><li><h4>Generate anything</h4><div>Load any example and select <b>Generate Terraform</b>.</div></li><li><h4>Use the file view</h4><div>On <b>Terraform files</b>, each file explains its role. Edits you make are kept and included in the ZIP.</div></li><li><h4>Open Learn on a block</h4><div>The file panel lists every block in the file, each with a <b>Learn</b> button. It shows the argument you set, the attribute it exports, the references it uses and what state records.</div></li><li><h4>Break something on purpose</h4><div>Rename a referenced resource in the editor and re-run <b>Static checks</b>. The references check reports the broken address.</div></li><li><h4>Study the workflow</h4><div>Open <b>CLI &amp; auth</b> for the init, fmt, validate, plan and apply workflow and the recommended way to sign in for each cloud.</div></li></ol>
+      <div class="callout ok"><b>Checkpoint:</b> You can point to where any value in a file comes from: a variable, a local, another resource or a data source.</div>
+      <div class="callout warn"><b>Clean up:</b> Nothing to clean up. Nothing leaves your browser.</div>
+      <a class="back-top" href="#all">↑ All tutorials</a></div>
+  </div>
+</article></section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand"><svg class="logo sm" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="9" fill="var(--plan)"/>
+        <path d="M9 12.5l7 4v8l-7-4z" fill="#fff" opacity=".55"/><path d="M17.5 17.5l7-4v8l-7 4z" fill="#fff"/><path d="M17.5 27l7-4v8l-7-4z" fill="#fff" opacity=".8"/><path d="M26 12.5l6-3.5v8l-6 3.5z" fill="#fff" opacity=".7"/>
+      </svg><div><b>Terraform Studio</b><p>Learn and generate Terraform for AWS, Azure and Google Cloud.</p></div></div>
+    <nav aria-label="Studios"><h4>Studios</h4><a href="../aws/">AWS Studio</a><a href="../azure/">Azure Studio</a><a href="../gcp/">GCP Studio</a></nav>
+    <nav aria-label="Learn"><h4>Learn</h4><a href="../guide/">Terraform guide</a><a href="../tutorials/">Tutorials</a><a href="../reference/">Resource reference</a></nav>
+    <nav aria-label="Explore"><h4>Explore</h4><a href="../#how">How it works</a><a href="../#features">Features</a><a href="../#faq">FAQ</a><a href="#feedback" data-feedback>Send feedback</a></nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>&copy; <span id="yr">2026</span> Ashu Saini | Created by Ashu Saini · Co-powered by Abhishek Chaurasia</span>
+    <span>Not affiliated with AWS, Microsoft, Google or HashiCorp. Terraform, AWS, Azure and Google Cloud are trademarks of their respective owners.</span>
+  </div>
+</footer>
+<script src="../assets/feedback-config.js"></script>
+<script src="../assets/feedback.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="optional">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resource reference · Terraform Studio</title>
+<meta name="description" content="Every Terraform resource type the studios generate for AWS, Azure and Google Cloud, with a plain-language summary, key arguments, returned attributes and the service that creates it.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/landing.css">
+<link rel="stylesheet" href="../assets/pages.css">
+<link rel="stylesheet" href="../assets/feedback.css">
+<script src="../assets/theme.js"></script>
+<script src="../assets/auth-config.js"></script>
+<script defer src="../assets/auth.js"></script>
+<script defer src="../assets/pages.js"></script>
+<script defer src="../assets/backdrop.js"></script>
+<script defer src="../assets/reference.js"></script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="9" fill="var(--plan)"/>
+        <path d="M9 12.5l7 4v8l-7-4z" fill="#fff" opacity=".55"/><path d="M17.5 17.5l7-4v8l-7 4z" fill="#fff"/><path d="M17.5 27l7-4v8l-7-4z" fill="#fff" opacity=".8"/><path d="M26 12.5l6-3.5v8l-6 3.5z" fill="#fff" opacity=".7"/>
+      </svg>
+      <span><b>Terraform Studio</b><small>Infrastructure as Code for AWS, Azure and Google Cloud</small></span>
+    </a>
+    <nav class="nav" id="siteNav" aria-label="Site"><a href="../#features">Features</a><a href="../#clouds">Studios</a><a href="../guide/">Guide</a><a href="../tutorials/">Tutorials</a><a href="../reference/" aria-current="page">Reference</a><a href="../#faq">FAQ</a></nav>
+    <button class="btn ghost menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="btn ghost" id="themeBtn" type="button" title="Toggle dark or light mode" aria-label="Toggle dark or light mode"></button>
+    <span data-user-slot></span>
+  </div>
+</header>
+
+<main>
+  <section class="wrap page-hero">
+    <span class="kicker">resource reference</span>
+    <h1>Every resource the studios generate.</h1>
+    <p class="lead">A plain-language reference for each Terraform resource type and data source in the studios: what it does, the arguments you usually set, the attributes it returns and which service creates it.</p>
+  </section>
+
+  <section class="wrap ref" aria-label="Resource reference">
+    <div class="ref-tools">
+      <div class="seg cloud-tabs" role="tablist" aria-label="Cloud">
+        <a role="tab" href="?cloud=aws" data-cloud="aws">AWS</a><a role="tab" href="?cloud=azure" data-cloud="azure">Azure</a><a role="tab" href="?cloud=gcp" data-cloud="gcp">Google Cloud</a>
+      </div>
+      <label class="ref-search"><span class="sr">Search resources</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="refQ" type="search" placeholder="Search a type, service or keyword" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <div class="chips-row" id="refCats" role="group" aria-label="Category"></div>
+    <p class="ref-count" id="refCount" aria-live="polite">Loading the studio catalog…</p>
+    <div id="refList" class="ref-list"></div>
+    <noscript><p class="callout warn">The reference is built from the studio catalog and needs JavaScript.</p></noscript>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand"><svg class="logo sm" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="9" fill="var(--plan)"/>
+        <path d="M9 12.5l7 4v8l-7-4z" fill="#fff" opacity=".55"/><path d="M17.5 17.5l7-4v8l-7 4z" fill="#fff"/><path d="M17.5 27l7-4v8l-7-4z" fill="#fff" opacity=".8"/><path d="M26 12.5l6-3.5v8l-6 3.5z" fill="#fff" opacity=".7"/>
+      </svg><div><b>Terraform Studio</b><p>Learn and generate Terraform for AWS, Azure and Google Cloud.</p></div></div>
+    <nav aria-label="Studios"><h4>Studios</h4><a href="../aws/">AWS Studio</a><a href="../azure/">Azure Studio</a><a href="../gcp/">GCP Studio</a></nav>
+    <nav aria-label="Learn"><h4>Learn</h4><a href="../guide/">Terraform guide</a><a href="../tutorials/">Tutorials</a><a href="../reference/">Resource reference</a></nav>
+    <nav aria-label="Explore"><h4>Explore</h4><a href="../#how">How it works</a><a href="../#features">Features</a><a href="../#faq">FAQ</a><a href="#feedback" data-feedback>Send feedback</a></nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>&copy; <span id="yr">2026</span> Ashu Saini | Created by Ashu Saini · Co-powered by Abhishek Chaurasia</span>
+    <span>Not affiliated with AWS, Microsoft, Google or HashiCorp. Terraform, AWS, Azure and Google Cloud are trademarks of their respective owners.</span>
+  </div>
+</footer>
+<script src="../assets/feedback-config.js"></script>
+<script src="../assets/feedback.js"></script>
+</body>
+</html>

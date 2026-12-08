@@ -1,0 +1,21 @@
+/* Google Cloud studio layer on top of ../styles.css: Google-blue accent, same design system. */
+:root {
+  --plan: #1A73E8; --plan-ink: #FFFFFF; --plan-soft: #E8F0FE;
+  --t-k: #1A73E8; --t-b: #1A73E8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --plan: #8AB4F8; --plan-ink: #0F161E; --plan-soft: #1B2740; --t-k: #A8C7FA; --t-b: #A8C7FA; }
+}
+:root[data-theme="dark"] { --plan: #8AB4F8; --plan-ink: #0F161E; --plan-soft: #1B2740; --t-k: #A8C7FA; --t-b: #A8C7FA; }
+.lz-pick label.chk { font-size: 15px; }
+@media (max-width: 900px) {
+  .lz-split { grid-template-columns: minmax(0, 1fr) !important; }
+}
+/* Long google_* type names must wrap instead of widening the summary column. */
+.summary > *, .summary li, .summary label { min-width: 0; }
+.summary code, .summary .why { overflow-wrap: anywhere; }
+/* Cards carry two documentation links, so they get their own row above Details / Select. */
+.card-links { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
+.card-actions { flex-wrap: wrap; justify-content: flex-end; }
+.card-actions .btn, .card-links .btn { white-space: nowrap; }
+.card-links .btn { padding: 4px 8px; }
